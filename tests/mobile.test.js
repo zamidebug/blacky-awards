@@ -56,7 +56,7 @@ const pickOpt = async (p, name) => { await p.locator('#shList .opt', {hasText:na
     const fixed = await p.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>{const s=getComputedStyle(e);return (s.position==='fixed'||s.position==='sticky') && e.offsetParent!==null && !e.classList.contains('toast')}).map(e=>e.tagName+'#'+e.id));
     check(fixed.length===0, `keine mitlaufenden Leisten bei ${w}px (${fixed.join(',')})`);
     check(p.errs.length===0, 'keine JS-Fehler '+p.errs.join(';'));
-    if (w===390) await p.screenshot({path:OUT+'/01-start.png'});
+    if (w===390) { await p.screenshot({path:OUT+'/01-start.png'}); await p.locator('#stimmzettel').scrollIntoViewIfNeeded(); await p.screenshot({path:OUT+'/01b-wer.png'}); }
     await c.close();
   }
   // ---------- T2-T8 Awards ----------
@@ -145,11 +145,12 @@ const pickOpt = async (p, name) => { await p.locator('#shList .opt', {hasText:na
   const row = Object.values(db.rows)[0];
   check(row && row.nick==='Hansi' && row.data.awards.tormann.c==='Matteo Bignetti' && row.data.awards.tormann.w==='Elfer gehalten' && row.data.awards.staff.c==='Stefan Loch', 'Daten korrekt in DB');
   cur='T11 Öffentlich/Privat';
-  await p.locator('#pubY').tap(); await wait(1900);
+  await p.locator('label[for="pubY"]').tap(); await wait(1900);
   check(Object.values(db.rows)[0].pub===true, 'öffentlich gespeichert');
   check((await p.locator('#pubs').textContent()).includes('Hansi'), 'erscheint bei „Tipps der anderen“');
-  await p.locator('#pubN').tap(); await wait(1900);
+  await p.locator('label[for="pubN"]').tap(); await wait(1900);
   check(!(await p.locator('#pubs').textContent()).includes('Hansi'), 'privat → verschwindet');
+  check(await p.locator('#pubN').isChecked() && !(await p.locator('#pubY').isChecked()), 'Auswahl „geheim“ eindeutig markiert');
   cur='T12 Wunschelf';
   await p.locator('#forms [data-f="4-3-3"]').tap();
   await p.locator('.slot[data-i="0"]').tap(); await wait(200);
@@ -215,7 +216,7 @@ const pickOpt = async (p, name) => { await p.locator('#shList .opt', {hasText:na
   cur='T19 Sicherheit (Script im Namen)';
   const {c:c3, p:p3} = await ctx();
   await p3.goto(PAGE); await wait(300);
-  await p3.locator('#nick').fill('<img src=x onerror="window.__x=1">'); await p3.locator('#pubY').tap(); await wait(1900);
+  await p3.locator('#nick').fill('<img src=x onerror="window.__x=1">'); await p3.locator('label[for="pubY"]').tap(); await wait(1900);
   await p.reload(); await wait(800);
   check(!(await p.evaluate(()=>window.__x)), 'kein eingeschleuster Code ausgeführt');
   check((await p.locator('#pubs').textContent()).includes('<img'), 'Name als Text angezeigt');
@@ -240,8 +241,8 @@ const pickOpt = async (p, name) => { await p.locator('#shList .opt', {hasText:na
   check(!(await p.locator('#ergebnisse').isVisible()), 'Ergebnisse ausblendbar');
   cur='T22 Tippgrößen';
   await p.goto(PAGE); await wait(500);
-  const small = await p.evaluate(()=>[...document.querySelectorAll('button,input,textarea,a,summary')].filter(e=>e.offsetParent!==null && !e.closest('#admin') ).map(e=>{const r=e.getBoundingClientRect();return {h:Math.round(r.height),w:Math.round(r.width),n:(e.id||e.className||e.textContent).toString().slice(0,30)}}).filter(r=>r.h<44 && !/link|todo/.test(r.n)));
-  check(small.filter(x=>x.n!=='mainform').length===0, 'alle Tippflächen ≥ 44px: '+JSON.stringify(small.slice(0,8)));
+  const small = await p.evaluate(()=>[...document.querySelectorAll('button,input,textarea,a,summary')].filter(e=>e.offsetParent!==null && !e.closest('#admin') ).map(e=>{const r=(e.closest('label')||e).getBoundingClientRect();return {h:Math.round(r.height),w:Math.round(r.width),n:(e.id||e.className||e.textContent).toString().slice(0,30)}}).filter(r=>r.h<44 && !/link|todo/.test(r.n)));
+  check(small.length===0, 'alle Tippflächen ≥ 44px: '+JSON.stringify(small.slice(0,8)));
   await c1.close();
   cur='T16 Nach Deadline';
   const {c:c4, p:p4} = await ctx();

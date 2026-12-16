@@ -56,12 +56,25 @@ section h2{font-size:clamp(28px,6vw,40px)}
 /* name & privacy */
 .who{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 @media(max-width:700px){.who{grid-template-columns:minmax(0,1fr)}}
-label.l,span.l{display:block;font-weight:700;margin-bottom:6px}
+label.l,span.l,legend.l{display:block;font-weight:700;margin-bottom:6px}
 .field{width:100%;padding:12px 14px;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;min-height:50px}
 .field.bad{border-color:var(--err)}
 textarea.field{min-height:96px;resize:vertical;line-height:1.45}
 .err{color:var(--err);font-size:14px;font-weight:600;margin-top:6px}
 .hint{font-size:14px;color:var(--mute);margin-top:6px}
+fieldset.vis{border:0;margin:0;padding:0;display:grid;gap:8px}
+fieldset.vis legend{padding:0;margin-bottom:6px}
+.vopt{display:flex;align-items:center;gap:12px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;cursor:pointer;min-height:64px;background:var(--bg)}
+.vopt input{position:absolute;opacity:0;pointer-events:none}
+.vopt svg{flex:none;opacity:.55}
+.vopt .t{flex:1}.vopt b{display:block}.vopt small{display:block;color:var(--mute);font-size:14px;line-height:1.35}
+.vopt .ck{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center}
+.vopt:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--card))}
+.vopt:has(input:checked) svg{opacity:1;color:var(--acc)}
+.vopt:has(input:checked) .ck{background:var(--acc);border-color:var(--acc)}
+.vopt:has(input:checked) .ck::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.vopt:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
+.vopt:has(input:disabled){opacity:.6;cursor:not-allowed}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:10px;padding:4px;gap:4px}
 .seg button{border:0;background:transparent;border-radius:8px;min-height:44px;font-weight:700}
 .seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px #0003}
@@ -241,17 +254,25 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
     <div class="panel who">
       <div>
         <label class="l" for="nick">Dein Name in der Gruppe</label>
-        <input class="field" type="text" id="nick" maxlength="40" autocomplete="nickname" autocapitalize="words" enterkeyhint="done" placeholder="z. B. Hansi">
+        <input class="field" type="text" id="nick" maxlength="40" autocomplete="nickname" autocapitalize="words" enterkeyhint="done" placeholder="z. B. Sandro Foda">
         <div class="err" id="nickerr" hidden>Bitte trag deinen Namen ein, sonst können wir deine Stimmen nicht speichern.</div>
       </div>
-      <div>
-        <span class="l" id="pubL">Wer sieht deine Tipps?</span>
-        <div class="seg" role="group" aria-labelledby="pubL">
-          <button type="button" id="pubN" aria-pressed="true">Nur der Admin</button>
-          <button type="button" id="pubY" aria-pressed="false">Alle</button>
-        </div>
-        <div class="hint" id="pubHint">Deine Stimmen zählen, bleiben aber geheim.</div>
-      </div>
+      <fieldset class="vis">
+        <legend class="l">Sollen die anderen deine Tipps sehen?</legend>
+        <label class="vopt" for="pubN">
+          <input type="radio" name="vis" id="pubN" value="0" checked>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          <span class="t"><b>Nein, geheim</b><small>Nur der Admin sieht, wen du gewählt hast. Deine Stimmen zählen trotzdem voll.</small></span>
+          <span class="ck" aria-hidden="true"></span>
+        </label>
+        <label class="vopt" for="pubY">
+          <input type="radio" name="vis" id="pubY" value="1">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span class="t"><b>Ja, öffentlich</b><small>Alle sehen deine Tipps mit deinem Namen unter „Tipps der anderen“.</small></span>
+          <span class="ck" aria-hidden="true"></span>
+        </label>
+        <div class="hint">Kannst du jederzeit bis zum Voting-Schluss ändern.</div>
+      </fieldset>
     </div>
     <div class="status" id="st1" role="status"><i></i><span>Noch nichts gespeichert</span></div>
   </div>
@@ -660,13 +681,11 @@ $("elfclear").addEventListener("click", () => {
 /* ---------- name, privacy, wish ---------- */
 function renderWho(){
   $("nick").value = st.nick; $("wish").value = st.wish;
-  $("pubN").setAttribute("aria-pressed", String(!st.pub)); $("pubY").setAttribute("aria-pressed", String(!!st.pub));
-  $("pubHint").textContent = st.pub ? "Alle in der Gruppe sehen deine Tipps unter „Tipps der anderen“." : "Deine Stimmen zählen, bleiben aber geheim.";
+  $("pubN").checked = !st.pub; $("pubY").checked = !!st.pub;
 }
 $("nick").addEventListener("input", e => { st.nick = e.target.value; if (st.nick.trim()){ $("nickerr").hidden = true; $("nick").classList.remove("bad"); } renderTodo(); change(); });
 $("nick").addEventListener("keydown", e => { if (e.key === "Enter") e.target.blur(); });
-$("pubN").addEventListener("click", () => { if (!st.pub) return; st.pub = false; renderWho(); change(); });
-$("pubY").addEventListener("click", () => { if (st.pub) return; st.pub = true; renderWho(); change(); });
+for (const r of [$("pubN"), $("pubY")]) r.addEventListener("change", () => { const v = $("pubY").checked; if (v === !!st.pub) return; st.pub = v; change(); toast(v ? "Deine Tipps sind öffentlich" : "Deine Tipps sind geheim"); });
 $("wish").addEventListener("input", e => { st.wish = e.target.value; renderTodo(); change(); });
 
 /* ---------- finish ---------- */
