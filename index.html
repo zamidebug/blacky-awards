@@ -401,19 +401,41 @@ const SQUAD = {
   st_x: ["Maurice Malone","Daniel Sumbu"]
 };
 const GROUPS = [["tor","Tor"],["abw","Abwehr"],["mf","Mittelfeld"],["st","Sturm"]];
-const TRAINER = [
-  {v:"Fabio Ingolitsch", s:"Cheftrainer bis 30.11.2026"},
-  {v:"Christoph Witamwas", s:"Co-Trainer, ab 30.11. Interimstrainer"}
-];
 const STAFF = [
-  {label:"Co-Trainer", items:[
-    {v:"Christoph Witamwas", s:"Co-Trainer bis 30.11., dann Interimstrainer"},
-    {v:"Philipp Mikovits", s:"Co-Trainer"},
-    {v:"Günther Neukirchner", s:"Co-Trainer & Entwicklungscoach"},
-    {v:"Michele Stock", s:"Co-Trainer Analyse (ab Juni)"},
-    {v:"Stefan Hierländer", s:"Co-Trainer ab Dezember"},
-    {v:"Sargon Duran", s:"Co-Trainer bis Juni"}]},
-  {label:"Tormanntrainer", items:[{v:"Stefan Loch", s:"Tormanntrainer"}]}
+  {label:"Trainerteam", items:[
+    {v:"Fabio Ingolitsch", s:"Cheftrainer"},
+    {v:"Christoph Witamwas", s:"Interimstrainer / Co-Trainer"},
+    {v:"Michele Stock", s:"Co-Trainer / Spielanalyst"},
+    {v:"Stefan Hierländer", s:"Co-Trainer"},
+    {v:"Sargon Duran", s:"Co-Trainer"},
+    {v:"Philipp Mikovits", s:"Co-Trainer / Spielanalyst"},
+    {v:"Stefan Loch", s:"Torwart-Trainer"},
+    {v:"Günther Neukirchner", s:"Entwicklungscoach / Co-Trainer"}]},
+  {label:"Athletik & Analyse", items:[
+    {v:"Christoph Zellner", s:"Head of Performance / Konditionstrainer"},
+    {v:"Kevin Maritschnegg", s:"Athletik- und Konditionstrainer"},
+    {v:"Christoph Kappel", s:"Spiel- und Videoanalyst"},
+    {v:"Christoph Glashüttner", s:"Datenanalyst"}]},
+  {label:"Ärzte", items:[
+    {v:"Dr. Jürgen Mandl", s:"Mannschaftsarzt"},
+    {v:"Dr. Maximilian Kerl", s:"Mannschaftsarzt"},
+    {v:"Dr. Michael Fiedler", s:"Teamarzt"},
+    {v:"Dr. Daniel Resch", s:"Teamarzt"},
+    {v:"Dr. Michael Maier", s:"Teamarzt"}]},
+  {label:"Physio & Massage", items:[
+    {v:"Moritz Lindbichler", s:"Physiotherapeut"},
+    {v:"Stefan Karré", s:"Physiotherapeut"},
+    {v:"Lukas Wetl", s:"Physiotherapeut"},
+    {v:"Andreas Grabner", s:"Physiotherapeut"},
+    {v:"Gerhard Hierzer", s:"Masseur"},
+    {v:"Remo Mally", s:"Masseur"},
+    {v:"Tina Thierschädl", s:"Masseurin"},
+    {v:"Gerhard Wallner", s:"Masseur"}]},
+  {label:"Betreuung & Organisation", items:[
+    {v:"Darinka Stock", s:"Ernährungsberaterin"},
+    {v:"Martin Ehrenreich", s:"Teammanager"},
+    {v:"Šimo Marić", s:"Zeugwart"},
+    {v:"Patrick Koren", s:"Zeugwart"}]}
 ];
 const LEGEND = [
   {label:"2026 gegangen", items:[...SQUAD.tor_x, ...SQUAD.abw_x, ...SQUAD.mf_x, ...SQUAD.st_x].map(v => ({v}))},
@@ -430,15 +452,15 @@ const AWARDS = [
   {k:"verteidiger", t:"Verteidiger des Jahres", q:"Der Fels in der Abwehr.", src:"yr:abw"},
   {k:"mittelfeld", t:"Mittelfeldspieler des Jahres", q:"Motor, Taktgeber, Zweikampfmonster.", src:"yr:mf"},
   {k:"stuermer", t:"Stürmer des Jahres", q:"Tore, Assists, Gänsehaut.", src:"yr:st"},
-  {k:"trainer", t:"Trainer des Jahres", q:"Wer hat 2026 an der Linie überzeugt?", src:"trainer", custom:1},
-  {k:"staff", t:"Staff-Member des Jahres", q:"Wer aus dem Trainerteam verdient Applaus?", src:"staff", custom:1},
+  {k:"staff", t:"Staff-Member des Jahres", q:"Trainer, Analyse, Ärzte, Physios, Zeugwarte – wer verdient den größten Applaus?", src:"staff"},
   {k:"schass", t:"Der Schaß des Jahres", q:"Das Peinlichste, Ärgerlichste, Unnötigste 2026.", text:1},
   {k:"highlight", t:"Persönliches Highlight des Jahres", q:"Im Stadion oder nicht, egal – dein Moment.", text:1},
   {k:"hoffnung", t:"Die Hoffnung für 2027", q:"Wer aus dem aktuellen Kader startet nächstes Jahr durch?", src:"cur"},
   {k:"streich", t:"#1 Streichkandidat", q:"Wer darf gern woanders weiterkicken?", src:"cur"},
   {k:"legende", t:"Comeback-Wunsch", q:"Welchen Spieler aus der Vergangenheit hättest du gern im aktuellen Kader?", src:"legend", custom:1},
   {k:"wtrainer", t:"Wunschtrainer für 2027", q:"Wer soll 2027 an der Seitenlinie stehen?", src:"wtrainer", custom:1},
-  {k:"blacky", t:"Blacky des Jahres", q:"Welcher Spieler hat 2026 am meisten Schwoaz-Weiß gelebt – Herz, Einsatz, Leidenschaft?", src:"all"}
+  {k:"schwoaza", t:"Schwoaza des Jahres", q:"Kein Spieler, kein Staff: Wer war 2026 der Schwoaza schlechthin? Fan, Funktionär, Promi, Stadionsprecher …", line:1},
+  {k:"blacky", t:"Blacky (Spieler) des Jahres", q:"Welcher Spieler hat 2026 am meisten Schwoaz-Weiß gelebt – Herz, Einsatz, Leidenschaft?", src:"all"}
 ];
 const F = {
   "4-4-2":[[50,91],[13,71],[37,75],[63,75],[87,71],[13,47],[37,51],[63,51],[87,47],[37,22],[63,22]],
@@ -510,7 +532,6 @@ function groupsFor(src){
     return [{label:l + " – aktueller Kader", items:SQUAD[g].map(v => ({v}))}, {label:l + " – bis Sommer 2026 dabei", items:SQUAD[g+"_x"].map(v => ({v}))}];
   }
   if (src === "cur") return GROUPS.map(([g,l]) => ({label:l, items:SQUAD[g].map(v => ({v}))}));
-  if (src === "trainer") return [{label:"Cheftrainer 2026", items:TRAINER}];
   if (src === "staff") return STAFF;
   if (src === "legend") return LEGEND;
   if (src === "wtrainer") return WTRAINER;
@@ -578,7 +599,9 @@ $("shList").addEventListener("click", e => {
 function renderAwards(){
   $("awgrid").innerHTML = AWARDS.map((a,i) => {
     const v = st.awards[a.k] || {};
-    const ctl = a.text
+    const ctl = a.line
+      ? `<input class="field" type="text" id="aw-${a.k}" data-k="${a.k}" maxlength="80" value="${esc(v.c)}" placeholder="Name eintippen" aria-labelledby="h-${a.k}" enterkeyhint="done" autocapitalize="words">`
+      : a.text
       ? `<textarea class="field" id="aw-${a.k}" data-k="${a.k}" rows="2" maxlength="200" placeholder="Kurz beschreiben" aria-labelledby="h-${a.k}">${esc(v.c)}</textarea>`
       : `<button type="button" class="pick" id="aw-${a.k}" data-open="${a.k}" aria-label="${esc(a.t)}: ${esc(v.c || "noch nichts gewählt")}. Auswählen"><span class="v${v.c?"":" ph"}">${esc(v.c || "Auswählen")}</span>${CHEV}</button>`;
     const hasWhy = !!(v.w || "").trim();
@@ -617,7 +640,7 @@ $("awgrid").addEventListener("input", e => {
   if (k){ (st.awards[k] ||= {}).c = e.target.value; $("card-"+k).classList.toggle("done", !!e.target.value.trim()); progress(); change(); }
   if (w){ (st.awards[w] ||= {}).w = e.target.value; change(); }
 });
-$("awgrid").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("input.why")) e.target.blur(); });
+$("awgrid").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("input")) e.target.blur(); });
 function nDone(){ return AWARDS.filter(a => (st.awards[a.k]?.c || "").trim()).length; }
 function progress(){
   const n = nDone();
