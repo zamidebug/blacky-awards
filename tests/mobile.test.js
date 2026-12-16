@@ -111,6 +111,14 @@ const pickOpt = async (p, name) => { await p.locator('#shList .opt', {hasText:na
   await p.locator('#shQ').fill('Christian Ilzer'); await wait(100);
   check(await p.locator('#shList .opt.custom').count()===0, 'kein doppelter „übernehmen“-Eintrag bei exaktem Treffer');
   await p.locator('#shClose').tap();
+  cur='T5b Blacky des Jahres = Spieler';
+  await p.locator('#aw-blacky').tap(); await wait(200);
+  const bh = await p.locator('#shList h4').allTextContents();
+  check(bh.join('|')==='Tor|Abwehr|Mittelfeld|Sturm|Bis Sommer 2026 dabei', 'Blacky: ganzer Kader 2026 ('+bh.join(', ')+')');
+  await p.locator('#shQ').fill('Hansi'); await wait(100);
+  check(await p.locator('#shList .opt.custom').count()===0, 'Blacky: keine Freitext-Namen');
+  await p.locator('#shQ').fill('hierl'); await wait(100); await pickOpt(p,'Stefan Hierländer');
+  check((await p.locator('#aw-blacky .v').textContent())==='Stefan Hierländer', 'Blacky: Spieler gewählt');
   cur='T6 Auswahl entfernen';
   await p.locator('#aw-tormann').tap(); await wait(200);
   await p.locator('#shList .opt.clear').tap(); await wait(150);
