@@ -516,7 +516,7 @@ async function save(){
   saving = true; dirty = false;
   $("st").textContent = "Speichere …";
   try {
-    await api("save_ballot", {p_token: tok, p_nick: st.nick.trim().slice(0,40), p_pub: !!st.pub, p_data: {awards: st.awards, elves: st.elves, main: st.main, wish: st.wish.slice(0,1500)}});
+    await api("blacky_save_ballot", {p_token: tok, p_nick: st.nick.trim().slice(0,40), p_pub: !!st.pub, p_data: {awards: st.awards, elves: st.elves, main: st.main, wish: st.wish.slice(0,1500)}});
     online = true; $("offline").hidden = true;
     $("st").textContent = `Gespeichert um ${new Date().toLocaleTimeString("de-AT",{hour:"2-digit",minute:"2-digit"})}`;
     loadPub();
@@ -551,7 +551,7 @@ $("tokuse").addEventListener("click", async () => {
   const t = $("tokin").value.trim().toLowerCase();
   if (!/^[0-9a-f]{32}$/.test(t)){ $("tokst").textContent = "Das sieht nicht nach einem gültigen Code aus (32 Zeichen)."; return; }
   try {
-    const b = await api("get_my_ballot", {p_token: t});
+    const b = await api("blacky_get_my_ballot", {p_token: t});
     if (!b){ $("tokst").textContent = "Zu diesem Code gibt's keinen Stimmzettel."; return; }
     tok = t; try { localStorage.setItem("blacky26tok", tok); } catch(e) {}
     $("mytok").textContent = tok; applyBallot(b); dirty = false;
@@ -612,7 +612,7 @@ $("adrefresh").addEventListener("click", adLoad);
 async function adLoad(){
   $("adst").textContent = "Lade …";
   try {
-    adRows = await api("admin_ballots", {p_key: adKey}) || [];
+    adRows = await api("blacky_admin_ballots", {p_key: adKey}) || [];
     try { sessionStorage.setItem("blacky26ad", adKey); } catch(e){}
     $("adlogin").hidden = true; $("adbody").hidden = false; $("adst").textContent = "";
     $("adcount").textContent = `${adRows.length} Stimmzettel`;
@@ -620,7 +620,7 @@ async function adLoad(){
       const d = r.data || {}, n = AWARDS.filter(a => d.awards?.[a.k]?.c).length;
       return `<tr><td>${esc(r.nick)}</td><td>${r.pub?"ja":"nein"}</td><td>${n}/13</td><td>${esc(d.main||"–")}</td><td>${esc(new Date(r.updated_at).toLocaleString("de-AT",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}))}</td><td><button class="btn ghost" type="button" data-del="${esc(r.id)}" style="min-height:36px;padding:6px 10px">Löschen</button></td></tr>`;
     }).join("");
-    const res = await api("get_results");
+    const res = await api("blacky_get_results");
     if (res && !$("adres").value) $("adres").value = JSON.stringify(res, null, 2);
   } catch(e){
     $("adlogin").hidden = false; $("adbody").hidden = true;
@@ -631,7 +631,7 @@ async function adLoad(){
 $("adtab").addEventListener("click", async e => {
   const b = e.target.closest("[data-del]"); if (!b) return;
   if (b.dataset.armed !== "1"){ b.dataset.armed = "1"; b.textContent = "Wirklich löschen?"; setTimeout(() => { b.dataset.armed = ""; b.textContent = "Löschen"; }, 4000); return; }
-  try { await api("admin_delete_ballot", {p_key: adKey, p_id: b.dataset.del}); adLoad(); } catch(x){ $("adst").textContent = "Löschen fehlgeschlagen: " + x.message; }
+  try { await api("blacky_admin_delete_ballot", {p_key: adKey, p_id: b.dataset.del}); adLoad(); } catch(x){ $("adst").textContent = "Löschen fehlgeschlagen: " + x.message; }
 });
 $("adcopy").addEventListener("click", () => copyText(JSON.stringify(adRows), $("adcopy"), "Alle Stimmzettel kopieren (JSON)"));
 $("addl").addEventListener("click", () => {
@@ -641,15 +641,15 @@ $("addl").addEventListener("click", () => {
 });
 $("adpub").addEventListener("click", async () => {
   let v; try { v = JSON.parse($("adres").value); } catch(e){ $("adst").textContent = "Das ist kein gültiges JSON."; return; }
-  try { await api("admin_set_results", {p_key: adKey, p_results: v}); $("adst").textContent = "Ergebnisse veröffentlicht."; loadResults(); } catch(e){ $("adst").textContent = "Fehler: " + e.message; }
+  try { await api("blacky_admin_set_results", {p_key: adKey, p_results: v}); $("adst").textContent = "Ergebnisse veröffentlicht."; loadResults(); } catch(e){ $("adst").textContent = "Fehler: " + e.message; }
 });
 $("adhide").addEventListener("click", async () => {
-  try { await api("admin_set_results", {p_key: adKey, p_results: null}); $("adst").textContent = "Ergebnisse ausgeblendet."; loadResults(); } catch(e){ $("adst").textContent = "Fehler: " + e.message; }
+  try { await api("blacky_admin_set_results", {p_key: adKey, p_results: null}); $("adst").textContent = "Ergebnisse ausgeblendet."; loadResults(); } catch(e){ $("adst").textContent = "Fehler: " + e.message; }
 });
 
 /* ---------- init ---------- */
-async function loadPub(){ try { renderPubs(await api("get_public") || []); } catch(e){} }
-async function loadResults(){ try { renderResults(await api("get_results")); } catch(e){} }
+async function loadPub(){ try { renderPubs(await api("blacky_get_public") || []); } catch(e){} }
+async function loadResults(){ try { renderResults(await api("blacky_get_results")); } catch(e){} }
 renderAwards(); renderForms(); renderPitch(); progress();
 tick(); setInterval(tick, 1000);
 if (closed()) lockAll();
@@ -660,7 +660,7 @@ if (!configured){
 } else {
   (async () => {
     try {
-      const b = await api("get_my_ballot", {p_token: tok});
+      const b = await api("blacky_get_my_ballot", {p_token: tok});
       online = true;
       if (b && !dirty) applyBallot(b);
       else if (!b && (Object.keys(st.awards).length || st.nick)){ dirty = true; save(); }
