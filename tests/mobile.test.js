@@ -239,6 +239,13 @@ const pickOpt = async (p, name) => { await p.locator('#shList .opt', {hasText:na
   check(Object.keys(db.rows).length===2, 'erster Tap löscht noch nicht');
   await p.locator('[data-del]').last().tap(); await wait(400);
   check(Object.keys(db.rows).length===1, 'zweiter Tap löscht');
+  check((await p.locator('#adst').textContent()).includes('gelöscht'), 'Bestätigung nach Löschen');
+  cur='T18b Gelöschter Stimmzettel kommt nicht zurück';
+  await p.locator('[data-del]').last().tap(); await wait(100); await p.locator('[data-del]').last().tap(); await wait(400);
+  check(Object.keys(db.rows).length===0, 'eigener Stimmzettel gelöscht');
+  await p.reload(); await wait(1500);
+  check(Object.keys(db.rows).length===0, 'nach Neuladen NICHT wieder angelegt');
+  check(await p.inputValue('#nick')==='' && (await p.locator('#prog').textContent())==='0 von 13', 'Formular zurückgesetzt');
   await p.screenshot({path:OUT+'/08-admin.png'});
   cur='T17 Ergebnisse';
   await p.locator('#adres').fill(JSON.stringify({voters:1,awards:{tormann:{winner:'Matteo Bignetti',top:[['Matteo Bignetti',3],['Elias Lorenz',1]],quote:'Elfer gehalten'}},elf:{form:'4-3-3',players:['Khudyakov']},wishes:['Meistertitel']}));

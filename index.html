@@ -885,8 +885,11 @@ async function adLoad(){
 }
 $("adlist").addEventListener("click", async e => {
   const b = e.target.closest("[data-del]"); if (!b) return;
-  if (b.dataset.armed !== "1"){ b.dataset.armed = "1"; b.textContent = "Wirklich löschen?"; setTimeout(() => { b.dataset.armed = ""; b.textContent = "Löschen"; }, 4000); return; }
-  try { await api("blacky_admin_delete_ballot", {p_key:adKey, p_id:b.dataset.del}); adLoad(); } catch(x){ $("adst").textContent = "Löschen fehlgeschlagen: " + x.message; }
+  if (b.dataset.armed !== "1"){ b.dataset.armed = "1"; b.textContent = "Nochmal tippen zum Löschen"; b.style.background = "var(--err)"; b.style.color = "#fff"; b.style.borderColor = "var(--err)"; setTimeout(() => { if (!b.isConnected) return; b.dataset.armed = ""; b.textContent = "Löschen"; b.style.cssText = ""; }, 5000); return; }
+  const name = b.closest(".adrow").querySelector("b").textContent;
+  b.disabled = true; b.textContent = "Lösche …";
+  try { await api("blacky_admin_delete_ballot", {p_key:adKey, p_id:b.dataset.del}); await adLoad(); $("adst").textContent = `Stimmzettel von „${name}“ gelöscht.`; }
+  catch(x){ b.disabled = false; b.textContent = "Löschen"; b.style.cssText = ""; $("adst").textContent = "Löschen fehlgeschlagen: " + x.message; }
 });
 $("adcopy").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(JSON.stringify(adRows)); $("adcopy").textContent = "Kopiert ✓"; } catch(e){ $("adcopy").textContent = "Kopieren nicht möglich – Datei laden"; }
@@ -919,7 +922,12 @@ let localDirty = false; try { localDirty = localStorage.getItem("blacky26dirty")
     if (dirty){ /* Nutzer tippt schon – seine Eingabe gewinnt */ }
     else if (localDirty && st.nick.trim()){ dirty = true; save(); }
     else if (b) applyBallot(b);
-    else if (st.nick.trim()){ dirty = true; save(); }
+    else if (st.nick.trim() || Object.keys(st.awards).length){
+      // Am Server gibt's keinen Stimmzettel mehr (vom Admin gelöscht) – Formular zurücksetzen statt neu anlegen
+      st = {nick:"", pub:false, awards:{}, elves:{}, main:"", wish:""}; curForm = "4-4-2";
+      persistLocal(); renderWho(); renderAwards(); renderForms(); renderPitch();
+      status("", "Noch nichts gespeichert");
+    }
   } catch(e){
     if (localDirty){ dirty = true; status("bad", "Keine Verbindung – deine Eingaben sind am Handy gemerkt"); clearTimeout(timer); timer = setTimeout(save, 5000); }
   }
