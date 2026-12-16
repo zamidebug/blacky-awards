@@ -335,7 +335,7 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
   <div class="wrap">
     <h2>Admin</h2>
     <div class="panel">
-      <div class="row" id="adlogin" style="margin-top:0"><input class="field" type="password" id="adkey" placeholder="Admin-Passwort" aria-label="Admin-Passwort" autocomplete="current-password" style="flex:1;min-width:200px"><button class="btn" id="adgo" type="button">Anmelden</button></div>
+      <div class="row" id="adlogin" style="margin-top:0"><input class="field" type="password" id="adkey" placeholder="Admin-Passwort" aria-label="Admin-Passwort" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="flex:1;min-width:200px"><button class="btn" id="adgo" type="button">Anmelden</button></div>
       <p class="hint" id="adst" role="status"></p>
       <div id="adbody" hidden>
         <p id="adcount" style="font-weight:700;margin:0"></p>
@@ -819,8 +819,8 @@ function renderResults(r){
 let adKey = "", adRows = [];
 function showAdmin(){ const on = location.hash === "#admin"; $("admin").hidden = !on; if (on){ try { adKey = sessionStorage.getItem("blacky26ad") || ""; } catch(e){} if (adKey) adLoad(); $("admin").scrollIntoView(); } }
 window.addEventListener("hashchange", showAdmin);
-$("adgo").addEventListener("click", () => { adKey = $("adkey").value; adLoad(); });
-$("adkey").addEventListener("keydown", e => { if (e.key === "Enter"){ adKey = $("adkey").value; adLoad(); } });
+$("adgo").addEventListener("click", () => { adKey = $("adkey").value.trim(); adLoad(); });
+$("adkey").addEventListener("keydown", e => { if (e.key === "Enter"){ adKey = $("adkey").value.trim(); adLoad(); } });
 $("adrefresh").addEventListener("click", adLoad);
 async function adLoad(){
   $("adst").textContent = "Lade …";
@@ -837,7 +837,7 @@ async function adLoad(){
     if (res && !$("adres").value) $("adres").value = JSON.stringify(res, null, 2);
   } catch(e){
     $("adlogin").hidden = false; $("adbody").hidden = true;
-    $("adst").textContent = /admin/i.test(e.message) ? "Passwort falsch." : "Keine Verbindung: " + e.message;
+    $("adst").textContent = /admin/i.test(e.message) ? `Passwort nicht angenommen (${adKey.length} Zeichen eingegeben). Mindestens 12 Zeichen, Groß-/Kleinschreibung beachten.` : "Verbindungsfehler: " + e.message;
     try { sessionStorage.removeItem("blacky26ad"); } catch(x){}
   }
 }
