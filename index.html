@@ -187,7 +187,7 @@ code.tok{font-size:15px;background:var(--soft);padding:8px 10px;border-radius:8p
 .rc .win{font:24px/1.1 "Archivo Black",sans-serif;margin:6px 0 10px;overflow-wrap:anywhere}
 .bar{display:grid;grid-template-columns:minmax(0,1fr) 30px;gap:8px;align-items:center;font-size:14px;margin-top:6px}
 .bar i{display:block;height:8px;background:#f2f2f0;margin-top:3px;border-radius:9px}
-.bar:first-of-type i{background:var(--acc)}
+.bar.top i{background:var(--acc)}
 .bar .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* admin */
@@ -827,7 +827,7 @@ function renderResults(r){
   $("resgrid").innerHTML = AWARDS.filter(a => r.awards[a.k]).map(a => {
     const x = r.awards[a.k], top = (Array.isArray(x.top) ? x.top : []).slice(0,5), max = Math.max(1, ...top.map(t => +t[1] || 0));
     return `<article class="rc"><div class="cat">${esc(a.t)}</div><div class="win">${esc(x.winner)}</div>
-      ${top.map(([n,v]) => `<div class="bar"><div><div class="lab">${esc(n)}</div><i style="width:${(+v||0)/max*100}%"></i></div><b>${esc(v)}</b></div>`).join("")}
+      ${top.map(([n,v], i) => `<div class="bar${i===0?" top":""}"><div><div class="lab">${esc(n)}</div><i style="width:${(+v||0)/max*100}%"></i></div><b>${esc(v)}</b></div>`).join("")}
       ${x.quote ? `<p class="hint" style="color:#bdbdbd">„${esc(x.quote)}“</p>` : ""}</article>`;
   }).join("");
   $("reselfwrap").innerHTML = r.elf && Array.isArray(r.elf.players) ? `<h3 style="font-size:26px;margin:36px 0 8px">Die Elf der Gruppe (${esc(r.elf.form)})</h3><p class="lead">${esc(r.elf.note || "")}</p><ol style="max-width:640px">${r.elf.players.map(p => `<li>${esc(p)}</li>`).join("")}</ol>` : "";
