@@ -16,138 +16,187 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f2f2f0,#0c0c0c);--card:light-dark(#fff,#181818);--ink:light-dark(#0c0c0c,#f2f2f0);--mute:light-dark(#5b5b5b,#a3a3a3);--line:light-dark(#d9d9d6,#2c2c2c);--acc:#17b26a;--acc-ink:#fff;--pitch:#1e7a46}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f0,#0c0c0c);--card:light-dark(#fff,#181818);--ink:light-dark(#0c0c0c,#f2f2f0);--mute:light-dark(#5b5b5b,#a3a3a3);--line:light-dark(#d6d6d2,#303030);--soft:light-dark(#ebebe7,#222);--acc:#12a861;--err:#d83a2e}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.05;margin:0}
-html{scroll-padding-top:72px}
-button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
-button{cursor:pointer}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+html.lock{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.08;margin:0}
+button,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
 
 /* hero */
-header{background:#0c0c0c;color:#f2f2f0;position:relative;overflow:hidden}
-.stripes{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0c0c0c 0 48px,#1b1b1b 48px 96px);opacity:1}
-.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center;padding:48px 20px 40px;max-width:1240px;margin:0 auto}
-.hero h1{font-size:clamp(40px,7vw,76px)}
-.hero p{max-width:56ch;color:#cfcfcf;margin:16px 0 0}
-.clock{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
-.clock div{background:#f2f2f0;color:#0c0c0c;padding:10px 14px;min-width:76px;text-align:center}
-.clock b{display:block;font:28px/1 "Archivo Black",sans-serif}
-.clock span{font-size:13px}
-.closed{margin-top:24px;font-weight:700;background:#f2f2f0;color:#0c0c0c;display:inline-block;padding:10px 14px}
-.trophy{width:100%;max-height:340px}
-.meta{margin-top:14px;font-size:14px;color:#bdbdbd}
+header{background:#0c0c0c;color:#f2f2f0;background-image:repeating-linear-gradient(90deg,#0c0c0c 0 40px,#1a1a1a 40px 80px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;padding:40px 16px 36px;max-width:1100px;margin:0 auto}
+.hero h1{font-size:clamp(38px,9vw,72px)}
+.hero p{color:#d4d4d4;margin:12px 0 0;max-width:52ch}
+.clock{display:flex;gap:6px;margin-top:20px}
+.clock div{background:#f2f2f0;color:#0c0c0c;padding:8px 0;width:64px;text-align:center;border-radius:6px}
+.clock b{display:block;font:24px/1 "Archivo Black",sans-serif}
+.clock span{font-size:12px}
+.closedmsg{margin-top:20px;font-weight:700;background:#f2f2f0;color:#0c0c0c;display:inline-block;padding:10px 14px;border-radius:6px}
+.cta{display:inline-flex;align-items:center;justify-content:center;margin-top:20px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:10px;min-height:50px}
+.trophy{width:100%;max-height:320px}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr);padding:28px 16px 28px}.trophy{display:none}.cta{width:100%}}
 
-nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .scroll{display:flex;gap:4px;padding:8px 20px;max-width:1240px;margin:0 auto}
-nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 14px;font-weight:600;border-radius:999px}
-nav a:hover{background:var(--line)}
-.scroll{overflow-x:auto}
+nav{background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:2px;padding:6px 12px;max-width:1100px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;min-height:44px;display:flex;align-items:center;font-weight:600;border-radius:999px;font-size:15px}
+nav a:hover{background:var(--soft)}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:10}html{scroll-padding-top:64px}}
 
-section{padding:48px 0 8px}
-section>.wrap>h2{font-size:clamp(30px,4.5vw,44px)}
-.lead{color:var(--mute);margin:10px 0 24px;max-width:70ch}
+section{padding:36px 0 4px}
+section h2{font-size:clamp(28px,6vw,40px)}
+.lead{color:var(--mute);margin:8px 0 20px;max-width:68ch}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
 
-/* who */
-.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);padding:20px}
-label{font-weight:600;display:block;margin-bottom:6px}
-input[type=text],select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);background:var(--bg);border-radius:6px;min-height:46px}
-textarea{min-height:110px;resize:vertical}
-.toggle{display:flex;gap:12px;align-items:flex-start}
-.toggle input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--acc);flex:none}
-.hint{font-size:14px;color:var(--mute);margin-top:4px}
+/* name & privacy */
+.who{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:700px){.who{grid-template-columns:minmax(0,1fr)}}
+label.l,span.l{display:block;font-weight:700;margin-bottom:6px}
+.field{width:100%;padding:12px 14px;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;min-height:50px}
+.field.bad{border-color:var(--err)}
+textarea.field{min-height:96px;resize:vertical;line-height:1.45}
+.err{color:var(--err);font-size:14px;font-weight:600;margin-top:6px}
+.hint{font-size:14px;color:var(--mute);margin-top:6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:10px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;border-radius:8px;min-height:44px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px #0003}
+.status{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-top:14px;min-height:22px}
+.status i{width:9px;height:9px;border-radius:50%;background:var(--line);flex:none}
+.status.ok i{background:var(--acc)}.status.warn i{background:#e0a200}.status.bad i{background:var(--err)}
 
 /* awards */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
-.aw{background:var(--card);border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:10px}
-.aw h3{font-size:21px}
-.aw .n{font:14px/1 "Archivo Black",sans-serif;background:var(--ink);color:var(--bg);width:30px;height:30px;display:grid;place-items:center;border-radius:50%;flex:none}
-.aw .hd{display:flex;gap:10px;align-items:center}
-.aw .q{color:var(--mute);font-size:14px;margin:0}
-.aw.done{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
-.aw input.why{font-size:16px;min-height:40px}
-
-/* elf */
-.elf{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
-.forms{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.forms button{border:1.5px solid var(--ink);background:transparent;padding:10px 14px;border-radius:999px;font-weight:700;min-height:44px}
-.forms button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.forms button .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-left:6px;vertical-align:middle}
-.pitch{position:relative;aspect-ratio:68/90;background:repeating-linear-gradient(180deg,#22874e 0 10%,#1e7a46 10% 20%);border-radius:8px;overflow:hidden;max-width:560px}
-.pitch svg{position:absolute;inset:0;width:100%;height:100%}
-.slot{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0;width:84px;color:#fff}
-.slot .shirt{width:44px;height:44px;border-radius:50%;background:repeating-linear-gradient(90deg,#0c0c0c 0 7px,#f2f2f0 7px 14px);border:2px solid #fff;display:grid;place-items:center;font:15px "Archivo Black",sans-serif;box-shadow:0 2px 6px #0006}
-.slot.empty .shirt{background:#ffffff26;border-style:dashed}
-.slot .nm{font-size:13px;font-weight:700;background:#0c0c0cd9;padding:2px 6px;border-radius:4px;max-width:84px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.elfside{background:var(--card);border:1px solid var(--line);padding:18px}
-.elfside ol{margin:8px 0 0;padding-left:22px}
-.elfside li{padding:3px 0}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.btn{border:0;background:var(--acc);color:var(--acc-ink);padding:12px 18px;border-radius:6px;font-weight:700;min-height:44px}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
+.progress{display:flex;align-items:center;gap:12px;margin:-6px 0 18px;font-weight:700}
+.pbar{flex:1;height:8px;background:var(--soft);border-radius:99px;overflow:hidden;max-width:320px}
+.pbar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.aw{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:16px}
+.aw .hd{display:flex;gap:10px;align-items:flex-start}
+.aw h3{font-size:19px;padding-top:3px}
+.aw .n{font:13px/1 "Archivo Black",sans-serif;background:var(--soft);width:28px;height:28px;display:grid;place-items:center;border-radius:50%;flex:none}
+.aw.done .n{background:var(--acc);color:#fff}
+.aw .q{color:var(--mute);font-size:15px;margin:0}
+.pick{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);text-align:left}
+.pick .v{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pick .v.ph{font-weight:400;color:var(--mute)}
+.pick svg{flex:none;opacity:.6}
+.aw.done .pick{border-color:var(--acc)}
+.link{background:none;border:0;padding:6px 0;color:var(--mute);font-size:15px;text-decoration:underline;text-underline-offset:3px;align-self:flex-start;min-height:36px}
+.aw input.why{min-height:46px}
+.aw textarea.field{min-height:76px}
 
 /* sheet */
-dialog{border:0;padding:0;border-radius:12px;width:min(520px,94vw);max-height:84vh;background:var(--card);color:var(--ink)}
-dialog::backdrop{background:#000a}
-.sh{padding:16px;border-bottom:1px solid var(--line);display:flex;gap:8px}
-.sh input{flex:1}
-.list{overflow:auto;max-height:60vh;padding:8px 16px 16px}
-.list h4{margin:14px 0 6px;font-size:13px;color:var(--mute)}
-.list button{display:flex;justify-content:space-between;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 4px;min-height:44px}
-.list button:hover{background:var(--bg)}
-.list button.used{color:var(--mute)}
+dialog.sheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:none;height:min(90dvh,760px);border-radius:16px 16px 0 0;background:var(--card);color:var(--ink);overflow:hidden}
+dialog.sheet[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#000b}
+@media(min-width:700px){dialog.sheet{margin:auto;border-radius:16px;height:min(80vh,720px)}}
+.shead{padding:10px 16px 12px;border-bottom:1px solid var(--line);display:grid;gap:10px}
+.shead .grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto}
+.shead .top{display:flex;align-items:center;gap:10px}
+.shead h3{flex:1;font-size:20px}
+.xbtn{border:0;background:var(--soft);border-radius:999px;min-width:44px;height:44px;font-weight:700;padding:0 14px}
+.search{position:relative}
+.search input{padding-left:40px}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.5}
+.slist{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 16px calc(24px + env(safe-area-inset-bottom))}
+.slist h4{margin:18px 0 4px;font-size:13px;color:var(--mute);font-weight:700}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 2px;min-height:56px}
+.opt .t{flex:1}
+.opt b{display:block;font-weight:700}
+.opt small{display:block;color:var(--mute);font-size:13px}
+.opt .ck{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center}
+.opt.sel .ck{background:var(--acc);border-color:var(--acc)}
+.opt.sel .ck::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.opt.custom b{color:var(--acc)}
+.opt.clear b{color:var(--err)}
+.tag{font-size:12px;font-weight:700;background:var(--soft);padding:3px 8px;border-radius:99px;flex:none}
+.empty{color:var(--mute);padding:20px 2px}
+
+/* elf */
+.elf{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:760px){.elf{grid-template-columns:minmax(0,1fr)}}
+.forms{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.forms button{flex:none;border:1.5px solid var(--line);background:var(--card);padding:0 14px;border-radius:999px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:6px}
+.forms button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.forms .dot{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.pitch{position:relative;aspect-ratio:68/92;background:repeating-linear-gradient(180deg,#238a50 0 10%,#1e7a46 10% 20%);border-radius:12px;overflow:hidden;max-width:520px;margin:0 auto}
+.pitch svg{position:absolute;inset:0;width:100%;height:100%}
+.slot{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;padding:4px 0;width:min(80px,20%);color:#fff;min-height:44px}
+.slot .sh{width:40px;height:40px;border-radius:50%;background:repeating-linear-gradient(90deg,#0c0c0c 0 6px,#f2f2f0 6px 12px);border:2px solid #fff;box-shadow:0 2px 6px #0006}
+.slot.empty .sh{background:#ffffff2b;border-style:dashed;display:grid;place-items:center;font:20px/1 Archivo,sans-serif;font-weight:700}
+.slot .nm{font-size:12px;font-weight:700;background:#0c0c0cd9;padding:1px 5px;border-radius:4px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot.empty .nm{background:#0c0c0c80;font-weight:600}
+.elfside h3{font-size:22px}
+.elfside ol{margin:10px 0 0;padding-left:24px}
+.elfside li{padding:4px 0;border-bottom:1px solid var(--line)}
+.elfside li span{color:var(--mute);font-size:13px;margin-left:6px}
+.check{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:700;margin-top:6px}
+.check input{width:24px;height:24px;accent-color:var(--acc);flex:none;margin:0}
+.btn{border:0;background:var(--acc);color:#fff;padding:0 20px;border-radius:10px;font-weight:700;min-height:50px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+/* finish */
+.todo{list-style:none;padding:0;margin:0}
+.todo li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.todo li .ic{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--soft);color:var(--mute)}
+.todo li.ok .ic{background:var(--acc);color:#fff}
+.todo button{background:none;border:0;padding:0;text-align:left;color:inherit;min-height:44px;flex:1;display:flex;align-items:center;gap:8px}
+.todo button span{flex:1}.todo button svg{opacity:.5;flex:none}
+.thanks{border:2px solid var(--acc);border-radius:12px;padding:16px;margin-top:16px}
+.thanks.bad{border-color:#e0a200}
+.thanks h3{font-size:22px;margin-bottom:6px}
+details.more{margin-top:20px}
+details.more summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+code.tok{font-size:15px;background:var(--soft);padding:8px 10px;border-radius:8px;word-break:break-all}
 
 /* public */
-.pubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
-.pub{background:var(--card);border:1px solid var(--line);padding:16px}
-.pub h3{font-size:20px;margin-bottom:8px}
+.pubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.pub{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.pub h3{font-size:19px;margin-bottom:8px;overflow-wrap:anywhere}
 .pub dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:14px}
 .pub dt{color:var(--mute)}
-.pub dd{margin:0;font-weight:600}
-.pub .w{margin-top:10px;font-style:italic;font-size:14px}
+.pub dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.pub .w{margin:10px 0 0;font-style:italic;font-size:14px;overflow-wrap:anywhere}
 
 /* results */
-#ergebnisse{background:#0c0c0c;color:#f2f2f0;padding-bottom:48px}
+#ergebnisse{background:#0c0c0c;color:#f2f2f0;padding-bottom:40px}
 #ergebnisse .lead{color:#bdbdbd}
-.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
-.rc{border:1px solid #333;padding:18px;background:#151515}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.rc{border:1px solid #333;padding:16px;background:#151515;border-radius:12px}
 .rc .cat{font-size:14px;color:#bdbdbd}
-.rc .win{font:26px/1.1 "Archivo Black",sans-serif;margin:6px 0 10px}
-.bar{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:8px;align-items:center;font-size:14px;margin-top:6px}
-.bar i{display:block;height:8px;background:#f2f2f0;margin-top:3px}
-.bar .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc .win{font:24px/1.1 "Archivo Black",sans-serif;margin:6px 0 10px;overflow-wrap:anywhere}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 30px;gap:8px;align-items:center;font-size:14px;margin-top:6px}
+.bar i{display:block;height:8px;background:#f2f2f0;margin-top:3px;border-radius:9px}
 .bar:first-of-type i{background:var(--acc)}
+.bar .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-/* footer bar */
-.save{position:sticky;bottom:0;z-index:20;background:var(--ink);color:var(--bg);margin-top:40px}
-.save .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
-.save .st{font-size:14px}
-.prog{font-weight:700}
-.admin{background:var(--card);border:2px dashed var(--line);padding:18px;margin-top:16px}
-.admin textarea{min-height:90px;font-size:14px}
-.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
-.note{font-size:13px;color:var(--mute);margin-top:8px}
-#adtab td,#adtab th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
-.codebox{width:100%;font-family:ui-monospace,monospace;font-size:13px;min-height:80px}
-footer{padding:28px 0 90px;color:var(--mute);font-size:14px}
-[hidden]{display:none!important}
-@media(max-width:760px){.hero,.elf,.who{grid-template-columns:minmax(0,1fr)}.trophy{max-height:200px}.hero{padding-top:32px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* admin */
+.adrow{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.adrow .t{flex:1;min-width:160px}
+.adrow small{display:block;color:var(--mute)}
+.codebox{width:100%;font-family:ui-monospace,monospace;font-size:13px;min-height:140px}
+
+.toast{position:fixed;left:50%;top:12px;transform:translate(-50%,-160%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;z-index:50;transition:transform .25s;pointer-events:none;box-shadow:0 4px 14px #0004;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.toast.on{transform:translate(-50%,0)}
+footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header>
-  <div class="stripes" aria-hidden="true"></div>
   <div class="hero">
     <div>
       <h1>Blacky Awards 2026</h1>
-      <p>Die Gala der Gruppe. 13 Kategorien, eine Wunschelf, ein Wunsch für 2027. Jede Stimme zählt, am Ende gewinnt, wer die meisten Übereinstimmungen hat. Auf die Schwoazen!</p>
-      <div id="clock" class="clock" aria-live="polite"></div>
-      <div class="meta" id="meta">Voting schließt am 24.12.2026 um 12:00 Uhr.</div>
+      <p>Die Gala der Gruppe: 13 Awards, deine Wunschelf und dein Wunsch für 2027. Wer die meisten Stimmen holt, gewinnt. Auf die Schwoazen!</p>
+      <div id="clock" class="clock" aria-label="Zeit bis Voting-Schluss"></div>
+      <a class="cta" href="#stimmzettel" id="cta">Jetzt abstimmen</a>
     </div>
     <svg class="trophy" viewBox="0 0 300 320" role="img" aria-label="Pokal in Schwarz-Weiß">
       <defs>
@@ -165,13 +214,14 @@ footer{padding:28px 0 90px;color:var(--mute);font-size:14px}
   </div>
 </header>
 
-<nav><div class="scroll">
+<nav aria-label="Abschnitte"><div class="scroll">
   <a href="#ergebnisse" id="navres" hidden>Ergebnisse</a>
-  <a href="#stimmzettel">Stimmzettel</a>
+  <a href="#stimmzettel">Du</a>
   <a href="#awards">Awards</a>
   <a href="#wunschelf">Wunschelf</a>
   <a href="#wunsch">Wunsch 2027</a>
-  <a href="#offen">Öffentliche Tipps</a>
+  <a href="#fertig">Abgeben</a>
+  <a href="#offen">Tipps der anderen</a>
 </div></nav>
 
 <section id="ergebnisse" hidden>
@@ -186,40 +236,32 @@ footer{padding:28px 0 90px;color:var(--mute);font-size:14px}
 
 <section id="stimmzettel">
   <div class="wrap">
-    <h2>Dein Stimmzettel</h2>
-    <p class="lead">Alles wird automatisch gespeichert, du kannst bis zum Voting-Schluss jederzeit zurückkommen und ändern.</p>
-    <div class="who">
+    <h2>Wer bist du?</h2>
+    <p class="lead">Alles wird automatisch gespeichert. Du kannst bis 24.12., 12:00 Uhr jederzeit zurückkommen und ändern.</p>
+    <div class="panel who">
       <div>
-        <label for="nick">Dein Name in der Gruppe</label>
-        <input type="text" id="nick" maxlength="40" autocomplete="nickname" placeholder="So kennt dich die Gruppe">
-        <div class="hint">Damit wir wissen, von wem die Stimme kommt.</div>
+        <label class="l" for="nick">Dein Name in der Gruppe</label>
+        <input class="field" type="text" id="nick" maxlength="40" autocomplete="nickname" autocapitalize="words" enterkeyhint="done" placeholder="z. B. Hansi">
+        <div class="err" id="nickerr" hidden>Bitte trag deinen Namen ein, sonst können wir deine Stimmen nicht speichern.</div>
       </div>
       <div>
-        <div class="toggle">
-          <input type="checkbox" id="pub">
-          <div><label for="pub">Meine Nominierungen öffentlich zeigen</label>
-          <div class="hint">Aus: nur der Gala-Admin sieht deine Stimmen. Ein: alle sehen sie unter „Öffentliche Tipps“.</div></div>
+        <span class="l" id="pubL">Wer sieht deine Tipps?</span>
+        <div class="seg" role="group" aria-labelledby="pubL">
+          <button type="button" id="pubN" aria-pressed="true">Nur der Admin</button>
+          <button type="button" id="pubY" aria-pressed="false">Alle</button>
         </div>
+        <div class="hint" id="pubHint">Deine Stimmen zählen, bleiben aber geheim.</div>
       </div>
     </div>
-    <div id="offline" class="admin" hidden>
-      <b id="offt">Gerade keine Verbindung zur Datenbank.</b>
-      <p class="note" style="font-size:15px">Deine Eingaben sind auf diesem Gerät gemerkt. Probier's später nochmal oder tipp auf „Stimmzettel kopieren“ und schick den Text per WhatsApp an den Admin.</p>
-    </div>
-    <details class="admin" style="margin-top:16px">
-      <summary style="cursor:pointer;font-weight:600;min-height:28px">Auf einem anderen Gerät weitermachen</summary>
-      <p class="note" style="font-size:15px">Dein Stimmzettel hängt an einem persönlichen Code, der auf diesem Gerät gespeichert ist. Gib ihn am anderen Gerät hier ein. Code nicht weitergeben – wer ihn hat, kann deinen Stimmzettel ändern.</p>
-      <div class="row" style="align-items:center"><code id="mytok" style="font-size:15px;background:var(--bg);padding:8px 10px;border-radius:6px"></code><button class="btn ghost" id="tokcopy" type="button">Code kopieren</button></div>
-      <div class="row"><input type="text" id="tokin" placeholder="Code vom anderen Gerät" aria-label="Code vom anderen Gerät" style="flex:1;min-width:200px"><button class="btn" id="tokuse" type="button">Übernehmen</button></div>
-      <p class="note" id="tokst"></p>
-    </details>
+    <div class="status" id="st1" role="status"><i></i><span>Noch nichts gespeichert</span></div>
   </div>
 </section>
 
 <section id="awards">
   <div class="wrap">
     <h2>Die Awards</h2>
-    <p class="lead">Pro Kategorie eine Stimme, optional mit Begründung. Spieler-Awards „des Jahres“ umfassen den ganzen Kader 2026, inklusive der Frühjahrs-Abgänge.</p>
+    <p class="lead">Pro Kategorie eine Stimme. Leer lassen ist erlaubt.</p>
+    <div class="progress"><span id="prog">0 von 13</span><div class="pbar"><i id="pbar" style="width:0"></i></div></div>
     <div class="grid" id="awgrid"></div>
   </div>
 </section>
@@ -227,25 +269,23 @@ footer{padding:28px 0 90px;color:var(--mute);font-size:14px}
 <section id="wunschelf">
   <div class="wrap">
     <h2>Deine Wunschelf</h2>
-    <p class="lead">System wählen, auf ein Trikot tippen, Spieler aus dem Kader zuweisen. Du kannst in jedem System eine eigene Elf bauen und eine davon als deine Haupt-Elf markieren.</p>
+    <p class="lead">System wählen, auf eine Position tippen, Spieler auswählen. Du kannst mehrere Systeme befüllen und eines als Haupt-Elf markieren.</p>
     <div class="elf">
       <div>
-        <div class="forms" id="forms" role="group" aria-label="System"></div>
+        <div class="forms" id="forms" role="group" aria-label="System wählen"></div>
         <div class="pitch" id="pitch">
-          <svg viewBox="0 0 68 90" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#ffffff99" stroke-width=".4">
-            <rect x="2" y="2" width="64" height="86"/><line x1="2" y1="45" x2="66" y2="45"/><circle cx="34" cy="45" r="7"/>
+          <svg viewBox="0 0 68 92" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#ffffff88" stroke-width=".4">
+            <rect x="2" y="2" width="64" height="88"/><line x1="2" y1="46" x2="66" y2="46"/><circle cx="34" cy="46" r="7"/>
             <rect x="16" y="2" width="36" height="13"/><rect x="25" y="2" width="18" height="5"/>
-            <rect x="16" y="75" width="36" height="13"/><rect x="25" y="83" width="18" height="5"/>
+            <rect x="16" y="77" width="36" height="13"/><rect x="25" y="85" width="18" height="5"/>
           </svg>
         </div>
       </div>
-      <div class="elfside">
+      <div class="panel elfside">
         <h3 id="elftitle">4-4-2</h3>
-        <div class="toggle" style="margin-top:12px"><input type="checkbox" id="mainform"><label for="mainform" style="margin:0">Das ist meine Haupt-Elf</label></div>
+        <label class="check"><input type="checkbox" id="mainform"> Das ist meine Haupt-Elf</label>
         <ol id="elflist"></ol>
-        <div class="row">
-          <button class="btn ghost" id="elfclear" type="button">Diese Elf leeren</button>
-        </div>
+        <div class="row"><button class="btn ghost" id="elfclear" type="button">Diese Elf leeren</button></div>
       </div>
     </div>
   </div>
@@ -253,16 +293,40 @@ footer{padding:28px 0 90px;color:var(--mute);font-size:14px}
 
 <section id="wunsch">
   <div class="wrap">
-    <h2>Mein Wunsch für das Blacky-Jahr 2027</h2>
+    <h2>Dein Wunsch für 2027</h2>
     <p class="lead">Titel, Transfers, Stadion, Choreo, Auswärtsfahrt – raus damit.</p>
-    <textarea id="wish" maxlength="1500" placeholder="2027 wünsch ich mir …"></textarea>
+    <textarea class="field" id="wish" maxlength="1500" rows="4" placeholder="2027 wünsch ich mir …"></textarea>
+  </div>
+</section>
+
+<section id="fertig">
+  <div class="wrap">
+    <h2>Abgeben</h2>
+    <p class="lead">Kurzer Check. Gespeichert wird zwar laufend, mit „Abgeben“ bist du aber auf der sicheren Seite.</p>
+    <div class="panel">
+      <ul class="todo" id="todo"></ul>
+      <p class="hint">Leere Kategorien sind okay – die zählen dann einfach nicht.</p>
+      <div class="row"><button class="btn wide" id="submit" type="button">Stimmzettel abgeben</button></div>
+      <div class="status" id="st2" role="status"><i></i><span>Noch nichts gespeichert</span></div>
+      <div class="thanks" id="thanks" hidden role="status">
+        <h3 id="thx"></h3>
+        <p id="thxtext" style="margin:0"></p>
+      </div>
+      <details class="more">
+        <summary>Am Laptop oder anderen Handy weitermachen?</summary>
+        <p class="hint" style="font-size:15px">Dein Stimmzettel ist mit diesem Gerät verknüpft. Kopier diesen Code und gib ihn am anderen Gerät hier ein. Gib ihn nicht weiter, sonst kann jemand anderer deine Stimmen ändern.</p>
+        <div class="row" style="align-items:center"><code class="tok" id="mytok"></code><button class="btn ghost" id="tokcopy" type="button">Code kopieren</button></div>
+        <div class="row"><input class="field" type="text" id="tokin" placeholder="Code vom anderen Gerät" aria-label="Code vom anderen Gerät" autocapitalize="off" autocomplete="off" spellcheck="false" style="flex:1;min-width:200px"><button class="btn" id="tokuse" type="button">Übernehmen</button></div>
+        <p class="hint" id="tokst" role="status"></p>
+      </details>
+    </div>
   </div>
 </section>
 
 <section id="offen">
   <div class="wrap">
-    <h2>Öffentliche Tipps</h2>
-    <p class="lead" id="pubnote">Hier erscheinen alle, die ihre Nominierungen öffentlich gemacht haben.</p>
+    <h2>Tipps der anderen</h2>
+    <p class="lead" id="pubnote">Hier siehst du alle, die ihre Tipps öffentlich gemacht haben.</p>
     <div class="pubs" id="pubs"></div>
   </div>
 </section>
@@ -270,53 +334,42 @@ footer{padding:28px 0 90px;color:var(--mute);font-size:14px}
 <section id="admin" hidden>
   <div class="wrap">
     <h2>Admin</h2>
-    <div class="admin">
-      <div class="row" id="adlogin"><input type="password" id="adkey" placeholder="Admin-Passwort" aria-label="Admin-Passwort" style="flex:1;min-width:220px" autocomplete="current-password"><button class="btn" id="adgo" type="button">Anmelden</button></div>
-      <p class="note" id="adst" style="font-size:15px"></p>
+    <div class="panel">
+      <div class="row" id="adlogin" style="margin-top:0"><input class="field" type="password" id="adkey" placeholder="Admin-Passwort" aria-label="Admin-Passwort" autocomplete="current-password" style="flex:1;min-width:200px"><button class="btn" id="adgo" type="button">Anmelden</button></div>
+      <p class="hint" id="adst" role="status"></p>
       <div id="adbody" hidden>
-        <p id="adcount" style="font-weight:700"></p>
-        <div class="scroll"><table id="adtab" style="width:100%;border-collapse:collapse;font-size:14px"></table></div>
-        <div class="row"><button class="btn" id="adrefresh" type="button">Aktualisieren</button><button class="btn ghost" id="adcopy" type="button">Alle Stimmzettel kopieren (JSON)</button><button class="btn ghost" id="addl" type="button">Als Datei herunterladen</button></div>
+        <p id="adcount" style="font-weight:700;margin:0"></p>
+        <div id="adlist"></div>
+        <div class="row"><button class="btn" id="adrefresh" type="button">Aktualisieren</button><button class="btn ghost" id="adcopy" type="button">Alle Stimmzettel kopieren</button><button class="btn ghost" id="addl" type="button">Als Datei laden</button></div>
         <h3 style="font-size:22px;margin-top:28px">Ergebnisse veröffentlichen</h3>
-        <p class="note" style="font-size:15px">Hier das Ergebnis-JSON aus der Auswertung einfügen. Sobald veröffentlicht, sehen alle die Gala oben auf der Seite.</p>
-        <textarea id="adres" class="codebox" style="min-height:160px"></textarea>
+        <p class="hint">Das Ergebnis-JSON aus der Auswertung einfügen. Sobald veröffentlicht, sehen alle die Gala oben auf der Seite.</p>
+        <textarea id="adres" class="field codebox"></textarea>
         <div class="row"><button class="btn" id="adpub" type="button">Ergebnisse veröffentlichen</button><button class="btn ghost" id="adhide" type="button">Ergebnisse ausblenden</button></div>
       </div>
     </div>
   </div>
-  </div>
 </section>
 
-<div class="save"><div class="wrap">
-  <span class="st"><span class="prog" id="prog">0 / 13 Awards</span> · <span id="st">Noch nichts gespeichert</span></span>
-  <span class="row" style="margin:0">
-    <button class="btn ghost" id="copy" type="button" style="color:inherit;border-color:#888">Stimmzettel kopieren</button>
-    <button class="btn" id="savenow" type="button">Jetzt speichern</button>
-  </span>
-</div></div>
+<footer><div class="wrap">Interne Fan-Abstimmung der Gruppe, kein offizielles Angebot des SK Sturm Graz. Kader & Trainerstab: Kalenderjahr 2026. Bei den Spieler-Awards „des Jahres“ zählen auch Spieler, die nur bis Sommer dabei waren. Wunschelf, Hoffnung und Streichkandidat: aktueller Kader.</div></footer>
 
-<dialog id="pick">
-  <div class="sh"><input type="text" id="q" placeholder="Spieler suchen" aria-label="Spieler suchen"><button class="btn ghost" type="button" id="pclose">Schließen</button></div>
-  <div class="list" id="plist"></div>
-</dialog>
-
-<dialog id="copydlg">
-  <div style="padding:16px">
-    <h3 style="font-size:20px">Stimmzettel als Text</h3>
-    <p class="note" style="font-size:15px">Kopieren und per WhatsApp an den Admin schicken.</p>
-    <textarea class="codebox" id="codeout" readonly></textarea>
-    <div class="row"><button class="btn" id="docopy" type="button">Kopieren</button><button class="btn ghost" type="button" id="cclose">Schließen</button></div>
+<dialog class="sheet" id="sheet" aria-labelledby="shTitle">
+  <div class="shead">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="top"><h3 id="shTitle">Auswählen</h3><button class="xbtn" type="button" id="shClose">Schließen</button></div>
+    <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input class="field" type="search" id="shQ" placeholder="Suchen" aria-label="Suchen" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></div>
   </div>
+  <div class="slist" id="shList"></div>
 </dialog>
 
-<footer><div class="wrap">Interne Fan-Abstimmung der Gruppe, kein offizielles Angebot des SK Sturm Graz. Kader & Trainerstab: Kalenderjahr 2026. Admin: Seite mit #admin am Ende öffnen. Für die Jahres-Awards zählen auch Spieler, die nur im Frühjahr dabei waren; Wunschelf, Hoffnung und Streichkandidat nur aktueller Kader.</div></footer>
+<div class="toast" id="toast" aria-hidden="true"></div>
 
 <script>
 {
 const SB_URL = "https://dpiybxnkdssucufuiomf.supabase.co";
 const SB_KEY = "sb_publishable_OjY-stIyVNzJKvE7X_LzjQ_p6oClZWf"; // öffentlicher Key
 const DEADLINE = Date.UTC(2026, 11, 24, 11, 0, 0); // 24.12.2026 12:00 Wien
-const DEFAULT_SQUAD = {
+
+const SQUAD = {
   tor: ["Ammar Helac","Daniil Khudyakov","Elias Lorenz","Adam Stejskal","Christoph Wiener-Pucher"],
   abw: ["Luís Balbo","David Burger","Niklas Geyrhofer","Gabriel Haider","Jürgen Heil","Paul-Friedrich Koller","Arjan Malić","Kelechi Nnamdi","Petar Petrović","Joshua Quarshie","Emran Soglo","Albert Vallci"],
   mf: ["Jon Gorenc Stanković","Mate Grgić","Julian Halwachs","Jacob Peter Hödl","Otar Kiteishvili","Gizo Mamageishvili","Valmir Matoshi","Jonas Petritsch","Filip Rózga","Simon Seidl","Luca Weinhandl"],
@@ -327,258 +380,422 @@ const DEFAULT_SQUAD = {
   st_x: ["Maurice Malone","Daniel Sumbu"]
 };
 const GROUPS = [["tor","Tor"],["abw","Abwehr"],["mf","Mittelfeld"],["st","Sturm"]];
-const SUG = {
-  trainer: ["Fabio Ingolitsch","Christoph Witamwas"],
-  staff: ["Christoph Witamwas","Stefan Hierländer","Philipp Mikovits","Günther Neukirchner","Michele Stock","Sargon Duran","Stefan Loch","Michael Parensen"],
-  legend: ["Jusuf Gazibegović","Dimitri Lavalée","Maurice Malone","Emir Karić","Ryan Fosso","Tim Oermann","Ivica Vastić","Mario Haas","Hannes Reinmayr","Günther Neukirchner","Markus Schopp","Jakob Jantscher","Stefan Hierländer","Rasmus Højlund","Emanuel Emegha","Mika Biereth","Alexander Prass","William Bøving","Gregory Wüthrich","David Affengruber"],
-  wtrainer: ["Christian Ilzer","Jürgen Säumel","Christoph Witamwas","Fabio Ingolitsch"]
-};
+const TRAINER = [
+  {v:"Fabio Ingolitsch", s:"Cheftrainer bis 30.11.2026"},
+  {v:"Christoph Witamwas", s:"Co-Trainer, ab 30.11. Interimstrainer"}
+];
+const STAFF = [
+  {label:"Co-Trainer", items:[
+    {v:"Christoph Witamwas", s:"Co-Trainer bis 30.11., dann Interimstrainer"},
+    {v:"Philipp Mikovits", s:"Co-Trainer"},
+    {v:"Günther Neukirchner", s:"Co-Trainer & Entwicklungscoach"},
+    {v:"Michele Stock", s:"Co-Trainer Analyse (ab Juni)"},
+    {v:"Stefan Hierländer", s:"Co-Trainer ab Dezember"},
+    {v:"Sargon Duran", s:"Co-Trainer bis Juni"}]},
+  {label:"Tormanntrainer", items:[{v:"Stefan Loch", s:"Tormanntrainer"}]}
+];
+const LEGEND = [
+  {label:"2026 gegangen", items:[...SQUAD.tor_x, ...SQUAD.abw_x, ...SQUAD.mf_x, ...SQUAD.st_x].map(v => ({v}))},
+  {label:"Legenden & frühere Lieblinge", items:["Ivica Vastić","Mario Haas","Hannes Reinmayr","Günther Neukirchner","Markus Schopp","Jakob Jantscher","Rasmus Højlund","Emanuel Emegha","Mika Biereth","Alexander Prass","William Bøving","Gregory Wüthrich","David Affengruber"].map(v => ({v}))}
+];
+const WTRAINER = [{label:"Vorschläge", items:[
+  {v:"Christoph Witamwas", s:"aktuell Interimstrainer"},
+  {v:"Christian Ilzer", s:"Sturm-Trainer 2020–2024"},
+  {v:"Fabio Ingolitsch", s:"Cheftrainer bis 30.11.2026"},
+  {v:"Jürgen Säumel", s:"Cheftrainer bis Dezember 2025"}]}];
+
 const AWARDS = [
-  {k:"tormann",t:"Tormann des Jahres",q:"Wer hat 2026 hinten am meisten gerettet?",src:["tor"],yr:1},
-  {k:"verteidiger",t:"Verteidiger des Jahres",q:"Der Fels in der Abwehr.",src:["abw"],yr:1},
-  {k:"mittelfeld",t:"Mittelfeldspieler des Jahres",q:"Motor, Taktgeber, Zweikampfmonster.",src:["mf"],yr:1},
-  {k:"stuermer",t:"Stürmer des Jahres",q:"Tore, Assists, Gänsehaut.",src:["st"],yr:1},
-  {k:"trainer",t:"Trainer des Jahres",q:"Wer hat 2026 an der Linie überzeugt?",free:"trainer"},
-  {k:"staff",t:"Staff-Member des Jahres",q:"Co-Trainer, Zeugwart, Physio, Sportchef – wer verdient Applaus?",free:"staff"},
-  {k:"schass",t:"Der Schaß des Jahres",q:"Das Peinlichste, Ärgerlichste, Unnötigste 2026.",free:""},
-  {k:"highlight",t:"Persönliches Highlight des Jahres",q:"Im Stadion oder nicht, egal – dein Moment.",free:""},
-  {k:"hoffnung",t:"Die Hoffnung für 2027",q:"Welcher Spieler startet nächstes Jahr durch?",src:["tor","abw","mf","st"]},
-  {k:"streich",t:"#1 Streichkandidat",q:"Wer darf gern woanders weiterkicken?",src:["tor","abw","mf","st"]},
-  {k:"legende",t:"Comeback-Wunsch",q:"Welchen Spieler aus der Vergangenheit hättest du gern im aktuellen Kader?",free:"legend"},
-  {k:"wtrainer",t:"Wunschtrainer für 2027",q:"Wer soll 2027 an der Seitenlinie stehen?",free:"wtrainer"},
-  {k:"blacky",t:"Blacky des Jahres",q:"Wer aus der Gruppe hat 2026 am meisten gelebt, gelitten, gesungen?",free:"blacky"}
+  {k:"tormann", t:"Tormann des Jahres", q:"Wer hat 2026 hinten am meisten gerettet?", src:"yr:tor"},
+  {k:"verteidiger", t:"Verteidiger des Jahres", q:"Der Fels in der Abwehr.", src:"yr:abw"},
+  {k:"mittelfeld", t:"Mittelfeldspieler des Jahres", q:"Motor, Taktgeber, Zweikampfmonster.", src:"yr:mf"},
+  {k:"stuermer", t:"Stürmer des Jahres", q:"Tore, Assists, Gänsehaut.", src:"yr:st"},
+  {k:"trainer", t:"Trainer des Jahres", q:"Wer hat 2026 an der Linie überzeugt?", src:"trainer", custom:1},
+  {k:"staff", t:"Staff-Member des Jahres", q:"Wer aus dem Trainerteam verdient Applaus?", src:"staff", custom:1},
+  {k:"schass", t:"Der Schaß des Jahres", q:"Das Peinlichste, Ärgerlichste, Unnötigste 2026.", text:1},
+  {k:"highlight", t:"Persönliches Highlight des Jahres", q:"Im Stadion oder nicht, egal – dein Moment.", text:1},
+  {k:"hoffnung", t:"Die Hoffnung für 2027", q:"Wer aus dem aktuellen Kader startet nächstes Jahr durch?", src:"cur"},
+  {k:"streich", t:"#1 Streichkandidat", q:"Wer darf gern woanders weiterkicken?", src:"cur"},
+  {k:"legende", t:"Comeback-Wunsch", q:"Welchen Spieler aus der Vergangenheit hättest du gern im aktuellen Kader?", src:"legend", custom:1},
+  {k:"wtrainer", t:"Wunschtrainer für 2027", q:"Wer soll 2027 an der Seitenlinie stehen?", src:"wtrainer", custom:1},
+  {k:"blacky", t:"Blacky des Jahres", q:"Wer aus der Gruppe hat 2026 am meisten gelebt, gelitten, gesungen?", src:"blacky", custom:1}
 ];
 const F = {
-  "4-4-2":[[50,91],[14,71],[38,75],[62,75],[86,71],[14,47],[38,51],[62,51],[86,47],[38,22],[62,22]],
-  "4-3-3":[[50,91],[14,71],[38,75],[62,75],[86,71],[27,50],[50,55],[73,50],[17,23],[50,17],[83,23]],
-  "4-2-3-1":[[50,91],[14,71],[38,75],[62,75],[86,71],[36,58],[64,58],[16,37],[50,39],[84,37],[50,15]],
-  "3-5-2":[[50,91],[26,75],[50,77],[74,75],[10,48],[31,54],[50,44],[69,54],[90,48],[38,20],[62,20]],
-  "3-4-3":[[50,91],[26,75],[50,77],[74,75],[12,51],[38,54],[62,54],[88,51],[17,23],[50,17],[83,23]],
-  "5-3-2":[[50,91],[9,62],[29,74],[50,77],[71,74],[91,62],[27,49],[50,53],[73,49],[38,21],[62,21]]
+  "4-4-2":[[50,91],[13,71],[37,75],[63,75],[87,71],[13,47],[37,51],[63,51],[87,47],[37,22],[63,22]],
+  "4-3-3":[[50,91],[13,71],[37,75],[63,75],[87,71],[25,50],[50,55],[75,50],[16,23],[50,17],[84,23]],
+  "4-2-3-1":[[50,91],[13,71],[37,75],[63,75],[87,71],[35,58],[65,58],[15,37],[50,39],[85,37],[50,15]],
+  "3-5-2":[[50,91],[25,75],[50,77],[75,75],[11,48],[31,55],[50,44],[69,55],[89,48],[37,20],[63,20]],
+  "3-4-3":[[50,91],[25,75],[50,77],[75,75],[12,51],[37,55],[63,55],[88,51],[16,23],[50,17],[84,23]],
+  "5-3-2":[[50,91],[10,63],[30,74],[50,77],[70,74],[90,63],[25,49],[50,53],[75,49],[37,21],[63,21]]
 };
 const FORMS = Object.keys(F);
+// Positionsgruppe je Slot: erste Ziffer Abwehr, letzte Sturm, dazwischen Mittelfeld
+function roleOf(form, i){
+  if (i === 0) return "tor";
+  const d = form.split("-").map(Number), def = d[0], att = d[d.length-1];
+  if (i <= def) return "abw";
+  if (i > 10 - att) return "st";
+  return "mf";
+}
+const ROLE_L = {tor:"Tor", abw:"Abwehr", mf:"Mittelfeld", st:"Sturm"};
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const closed = () => Date.now() >= DEADLINE;
+const CHEV = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
 
-let squad = DEFAULT_SQUAD;
+/* ---------- state ---------- */
 let st = {nick:"", pub:false, awards:{}, elves:{}, main:"", wish:""};
-let curForm = "4-4-2", curSlot = -1;
-let online = false, dirty = false, timer = null, saving = false, pubNames = [], tok = "";
-const configured = SB_URL.startsWith("https://") && !SB_KEY.includes("HIER");
-async function api(fn, body){
-  const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, {method:"POST", headers:{apikey:SB_KEY, "Content-Type":"application/json"}, body:JSON.stringify(body || {})});
-  const t = await r.text();
-  if (!r.ok){ let m = t; try { m = JSON.parse(t).message || t; } catch(e){} throw new Error(m); }
-  return t ? JSON.parse(t) : null;
-}
+try { const d = JSON.parse(localStorage.getItem("blacky26") || "null"); if (d && typeof d === "object") st = Object.assign(st, d); } catch(e) {}
+let curForm = st.main && F[st.main] ? st.main : "4-4-2";
+let dirty = false, timer = null, saving = false, retry = 0, savedOnce = false, wasOffline = false, pubNames = [], locked = false;
+let tok = "";
 function newTok(){ const a = new Uint8Array(16); crypto.getRandomValues(a); return [...a].map(b => b.toString(16).padStart(2,"0")).join(""); }
 try { tok = localStorage.getItem("blacky26tok") || ""; } catch(e) {}
-if (!tok){ tok = newTok(); try { localStorage.setItem("blacky26tok", tok); } catch(e) {} }
+if (!/^[0-9a-f]{32}$/.test(tok)){ tok = newTok(); try { localStorage.setItem("blacky26tok", tok); } catch(e) {} }
 
-try { const d = JSON.parse(localStorage.getItem("blacky26") || "null"); if (d) st = Object.assign(st, d); } catch(e) {}
-if (st.main && F[st.main]) curForm = st.main;
+async function api(fn, body){
+  const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 12000);
+  try {
+    const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, {method:"POST", headers:{apikey:SB_KEY, "Content-Type":"application/json"}, body:JSON.stringify(body || {}), signal:ctl.signal});
+    const t = await r.text();
+    if (!r.ok){ let m = t; try { m = JSON.parse(t).message || t; } catch(e){} const err = new Error(m); err.http = r.status; throw err; }
+    return t ? JSON.parse(t) : null;
+  } finally { clearTimeout(to); }
+}
 
-const allPlayers = () => GROUPS.flatMap(([g]) => squad[g] || []);
+/* ---------- toast & status ---------- */
+let toastT;
+function toast(m){ const t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 1800); }
+function status(kind, msg){
+  for (const id of ["st1","st2"]){ const e = $(id); e.className = "status " + kind; e.querySelector("span").textContent = msg; }
+}
 
 /* ---------- clock ---------- */
 function tick(){
   const ms = DEADLINE - Date.now();
-  if (ms <= 0){ $("clock").innerHTML = '<div class="closed">Voting geschlossen – die Gala folgt!</div>'; lockAll(); return; }
+  if (ms <= 0){ $("clock").innerHTML = '<div class="closedmsg">Voting geschlossen – die Gala folgt!</div>'; $("clock").style.display = "block"; $("cta").hidden = true; lockAll(); return; }
   const d = Math.floor(ms/864e5), h = Math.floor(ms/36e5)%24, m = Math.floor(ms/6e4)%60, s = Math.floor(ms/1e3)%60;
   $("clock").innerHTML = [[d,"Tage"],[h,"Std"],[m,"Min"],[s,"Sek"]].map(([v,l]) => `<div><b>${String(v).padStart(2,"0")}</b><span>${l}</span></div>`).join("");
 }
-let locked = false;
 function lockAll(){
-  if (locked) return; locked = true;
-  clearTimeout(timer);
-  document.querySelectorAll("#nick,#pub,#tokin,#tokuse,#awards input,#awards select,#wish,#forms button,#mainform,#elfclear,#savenow").forEach(e => e.disabled = true);
-  document.querySelectorAll(".slot").forEach(e => e.disabled = true);
-  $("st").textContent = "Voting geschlossen";
+  if (locked) return; locked = true; clearTimeout(timer);
+  document.querySelectorAll("#stimmzettel input,#stimmzettel button,#awards button,#awards input,#awards textarea,#pitch button,#mainform,#elfclear,#wish,#submit,#tokin,#tokuse").forEach(e => e.disabled = true);
+  status("", "Voting geschlossen – Änderungen sind nicht mehr möglich");
 }
 
-/* ---------- awards ---------- */
-function optHTML(src, val, yr){
-  let h = '<option value="">– auswählen –</option>';
-  const has = new Set();
-  for (const [g,l] of GROUPS) if (src.includes(g)) {
-    h += `<optgroup label="${esc(l)}">` + (squad[g]||[]).map(p => { has.add(p); return `<option${p===val?" selected":""}>${esc(p)}</option>`; }).join("") + "</optgroup>";
-    if (yr && (squad[g+"_x"]||[]).length) h += `<optgroup label="${esc(l)} – bis Sommer 2026 dabei">` + squad[g+"_x"].map(p => { has.add(p); return `<option${p===val?" selected":""}>${esc(p)}</option>`; }).join("") + "</optgroup>";
+/* ---------- options ---------- */
+function groupsFor(src){
+  if (src.startsWith("yr:")){
+    const g = src.slice(3), l = GROUPS.find(x => x[0] === g)[1];
+    return [{label:l + " – aktueller Kader", items:SQUAD[g].map(v => ({v}))}, {label:l + " – bis Sommer 2026 dabei", items:SQUAD[g+"_x"].map(v => ({v}))}];
   }
-  if (val && !has.has(val)) h += `<option selected>${esc(val)}</option>`;
-  return h;
+  if (src === "cur") return GROUPS.map(([g,l]) => ({label:l, items:SQUAD[g].map(v => ({v}))}));
+  if (src === "trainer") return [{label:"Cheftrainer 2026", items:TRAINER}];
+  if (src === "staff") return STAFF;
+  if (src === "legend") return LEGEND;
+  if (src === "wtrainer") return WTRAINER;
+  if (src === "blacky") return pubNames.length ? [{label:"Aus der Gruppe", items:pubNames.map(v => ({v}))}] : [];
+  return [];
 }
+
+/* ---------- sheet (Auswahlfenster) ---------- */
+let sheetCfg = null;
+function openSheet(cfg){
+  sheetCfg = cfg;
+  $("shTitle").textContent = cfg.title;
+  $("shQ").value = "";
+  $("shQ").placeholder = cfg.custom ? "Suchen oder eigenen Namen eintippen" : "Suchen";
+  renderSheet();
+  document.documentElement.classList.add("lock");
+  const d = $("sheet");
+  if (d.showModal) d.showModal(); else d.setAttribute("open", "");
+  $("shList").scrollTop = 0;
+  if (matchMedia("(pointer:fine)").matches) $("shQ").focus(); else $("shClose").focus({preventScroll:true});
+}
+function closeSheet(){
+  const d = $("sheet"), rf = sheetCfg && sheetCfg.returnFocus;
+  sheetCfg = null;
+  if (d.open){ if (d.close) d.close(); else d.removeAttribute("open"); }
+  document.documentElement.classList.remove("lock");
+  if (rf && document.contains(rf)) rf.focus({preventScroll:true});
+}
+$("sheet").addEventListener("close", () => { document.documentElement.classList.remove("lock"); sheetCfg = null; });
+$("sheet").addEventListener("click", e => { if (e.target === $("sheet")) closeSheet(); });
+$("shClose").addEventListener("click", closeSheet);
+const norm = s => String(s).toLowerCase().replace(/ł/g,"l").replace(/ø/g,"o").normalize("NFD").replace(/[̀-ͯ]/g, "");
+function renderSheet(){
+  const c = sheetCfg; if (!c) return;
+  const raw = $("shQ").value.trim(), q = norm(raw);
+  let h = "", any = false, exact = false;
+  for (const g of c.groups){
+    const items = g.items.filter(it => !q || norm(it.v).includes(q) || norm(it.s || "").includes(q));
+    if (!items.length) continue;
+    any = true;
+    h += `<h4>${esc(g.label)}</h4>` + items.map(it => {
+      if (norm(it.v) === q) exact = true;
+      const sel = it.v === c.value, used = c.used && c.used.has(it.v) && !sel;
+      return `<button type="button" class="opt${sel?" sel":""}" data-v="${esc(it.v)}" aria-pressed="${sel}"><span class="t"><b>${esc(it.v)}</b>${it.s?`<small>${esc(it.s)}</small>`:""}</span>${used?'<span class="tag">tauscht Position</span>':""}<span class="ck" aria-hidden="true"></span></button>`;
+    }).join("");
+  }
+  if (c.custom && raw && !exact){
+    const v = raw.slice(0, 60);
+    h = `<button type="button" class="opt custom" data-v="${esc(v)}"><span class="t"><b>„${esc(v)}“ übernehmen</b><small>Eigener Vorschlag</small></span></button>` + h;
+    any = true;
+  }
+  if (c.value && !raw) h = `<button type="button" class="opt clear" data-clear="1"><span class="t"><b>Auswahl entfernen</b><small>Aktuell: ${esc(c.value)}</small></span></button>` + h;
+  if (!any) h += `<p class="empty">${c.custom ? (c.groups.length ? "Nichts gefunden. Tipp den Namen fertig, dann kannst du ihn übernehmen." : "Tipp oben einen Namen ein, dann kannst du ihn übernehmen.") : "Kein Spieler gefunden. Probier einen anderen Suchbegriff."}</p>`;
+  $("shList").innerHTML = h;
+}
+$("shQ").addEventListener("input", renderSheet);
+$("shQ").addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); const f = $("shList").querySelector(".opt:not(.clear)"); if (f) f.click(); } });
+$("shList").addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b || !sheetCfg) return;
+  const fn = sheetCfg.onPick, v = b.dataset.clear ? "" : b.dataset.v;
+  closeSheet(); fn(v);
+});
+
+/* ---------- awards ---------- */
 function renderAwards(){
   $("awgrid").innerHTML = AWARDS.map((a,i) => {
     const v = st.awards[a.k] || {};
-    const field = a.src
-      ? `<select id="aw-${a.k}" data-k="${a.k}" aria-label="${esc(a.t)}">${optHTML(a.src, v.c, a.yr)}</select>`
-      : `<input type="text" id="aw-${a.k}" data-k="${a.k}" maxlength="${a.k==="schass"||a.k==="highlight"?160:60}" value="${esc(v.c)}" placeholder="${a.free?"Name eingeben oder vorschlagen lassen":"Kurz beschreiben"}" ${a.free?`list="dl-${a.free}"`:""} aria-label="${esc(a.t)}">`;
-    return `<article class="aw${v.c?" done":""}" id="card-${a.k}">
-      <div class="hd"><span class="n">${i+1}</span><h3>${esc(a.t)}</h3></div>
-      <p class="q">${esc(a.q)}</p>${field}
-      <input type="text" class="why" data-why="${a.k}" maxlength="200" value="${esc(v.w)}" placeholder="Begründung (optional)" aria-label="Begründung ${esc(a.t)}">
+    const ctl = a.text
+      ? `<textarea class="field" id="aw-${a.k}" data-k="${a.k}" rows="2" maxlength="200" placeholder="Kurz beschreiben" aria-labelledby="h-${a.k}">${esc(v.c)}</textarea>`
+      : `<button type="button" class="pick" id="aw-${a.k}" data-open="${a.k}" aria-label="${esc(a.t)}: ${esc(v.c || "noch nichts gewählt")}. Auswählen"><span class="v${v.c?"":" ph"}">${esc(v.c || "Auswählen")}</span>${CHEV}</button>`;
+    const hasWhy = !!(v.w || "").trim();
+    return `<article class="aw${(v.c||"").trim()?" done":""}" id="card-${a.k}">
+      <div class="hd"><span class="n" aria-hidden="true">${i+1}</span><h3 id="h-${a.k}">${esc(a.t)}</h3></div>
+      <p class="q">${esc(a.q)}</p>${ctl}
+      <button type="button" class="link" data-whybtn="${a.k}"${hasWhy?" hidden":""}>+ Begründung</button>
+      <input class="field why" type="text" data-why="${a.k}" maxlength="200" value="${esc(v.w)}" placeholder="Warum? (optional)" aria-label="Begründung ${esc(a.t)}"${hasWhy?"":" hidden"} enterkeyhint="done">
     </article>`;
-  }).join("") + Object.entries(SUG).map(([k,l]) => `<datalist id="dl-${k}">${l.map(x=>`<option value="${esc(x)}">`).join("")}</datalist>`).join("") + `<datalist id="dl-blacky"></datalist>`;
-  renderBlackyList();
+  }).join("");
+  if (locked) $("awgrid").querySelectorAll("button,input,textarea").forEach(e => e.disabled = true);
   progress();
-  if (locked) document.querySelectorAll("#awards input,#awards select").forEach(e => e.disabled = true);
 }
-function renderBlackyList(){
-  const dl = $("dl-blacky"); if (!dl) return;
-  dl.innerHTML = pubNames.map(n => `<option value="${esc(n)}">`).join("");
+function setAward(k, val){
+  const a = (st.awards[k] ||= {});
+  if ((a.c || "") === val) return;
+  a.c = val;
+  const aw = AWARDS.find(x => x.k === k);
+  const card = $("card-"+k); card.classList.toggle("done", !!(val||"").trim());
+  const b = card.querySelector(".pick");
+  if (b){ const s = b.querySelector(".v"); s.textContent = val || "Auswählen"; s.classList.toggle("ph", !val); b.setAttribute("aria-label", `${aw.t}: ${val || "noch nichts gewählt"}. Auswählen`); }
+  progress(); change();
 }
+$("awgrid").addEventListener("click", e => {
+  const o = e.target.closest("[data-open]");
+  if (o && !locked){
+    const a = AWARDS.find(x => x.k === o.dataset.open);
+    openSheet({title:a.t, groups:groupsFor(a.src), custom:a.custom, value:st.awards[a.k]?.c || "", returnFocus:o, onPick:v => setAward(a.k, v)});
+    return;
+  }
+  const w = e.target.closest("[data-whybtn]");
+  if (w){ w.hidden = true; const inp = w.parentElement.querySelector(".why"); inp.hidden = false; inp.focus(); }
+});
 $("awgrid").addEventListener("input", e => {
   const k = e.target.dataset.k, w = e.target.dataset.why;
-  if (k){ (st.awards[k] ||= {}).c = e.target.value.trim() ? e.target.value : ""; $("card-"+k).classList.toggle("done", !!e.target.value.trim()); progress(); change(); }
+  if (k){ (st.awards[k] ||= {}).c = e.target.value; $("card-"+k).classList.toggle("done", !!e.target.value.trim()); progress(); change(); }
   if (w){ (st.awards[w] ||= {}).w = e.target.value; change(); }
 });
+$("awgrid").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("input.why")) e.target.blur(); });
+function nDone(){ return AWARDS.filter(a => (st.awards[a.k]?.c || "").trim()).length; }
 function progress(){
-  const n = AWARDS.filter(a => (st.awards[a.k]?.c||"").trim()).length;
-  $("prog").textContent = `${n} / ${AWARDS.length} Awards`;
+  const n = nDone();
+  $("prog").textContent = `${n} von ${AWARDS.length}`;
+  $("pbar").style.width = (n / AWARDS.length * 100) + "%";
+  renderTodo();
 }
 
 /* ---------- elf ---------- */
 function renderForms(){
   $("forms").innerHTML = FORMS.map(f => {
-    const filled = (st.elves[f]||[]).some(Boolean);
-    return `<button type="button" data-f="${f}" aria-pressed="${f===curForm}">${f}${filled?'<span class="dot" aria-label="belegt"></span>':""}</button>`;
+    const filled = (st.elves[f] || []).some(Boolean);
+    return `<button type="button" data-f="${f}" aria-pressed="${f===curForm}">${f}${filled?'<span class="dot" aria-label="befüllt"></span>':""}</button>`;
   }).join("");
 }
+function lastName(p){ const parts = p.split(" "); return parts[parts.length-1]; }
 function renderPitch(){
   const el = st.elves[curForm] || [];
   $("pitch").querySelectorAll(".slot").forEach(n => n.remove());
-  F[curForm].forEach(([x,y],i) => {
+  F[curForm].forEach(([x,y], i) => {
     const b = document.createElement("button");
-    b.type = "button"; b.className = "slot" + (el[i] ? "" : " empty"); b.dataset.i = i;
-    b.style.left = x+"%"; b.style.top = y+"%";
-    const p = el[i] || "";
-    const ini = p ? p.split(" ").map(w=>w[0]).slice(0,2).join("") : "+";
-    b.innerHTML = `<span class="shirt">${esc(ini)}</span><span class="nm">${esc(p ? p.split(" ").slice(-1)[0] : (i===0?"Tor":"frei"))}</span>`;
-    b.setAttribute("aria-label", p ? `Position ${i+1}: ${p}, ändern` : `Position ${i+1} besetzen`);
+    const p = el[i] || "", role = roleOf(curForm, i);
+    b.type = "button"; b.className = "slot" + (p ? "" : " empty"); b.dataset.i = i;
+    b.style.left = x + "%"; b.style.top = y + "%";
+    b.innerHTML = `<span class="sh">${p ? "" : "+"}</span><span class="nm">${esc(p ? lastName(p) : ROLE_L[role])}</span>`;
+    b.setAttribute("aria-label", p ? `${ROLE_L[role]}: ${p}. Ändern` : `${ROLE_L[role]}: Position besetzen`);
     if (locked) b.disabled = true;
     $("pitch").appendChild(b);
   });
-  $("elftitle").textContent = curForm;
+  $("elftitle").textContent = curForm + (st.main === curForm ? " · Haupt-Elf" : "");
   $("mainform").checked = st.main === curForm;
-  $("elflist").innerHTML = F[curForm].map((_,i) => `<li>${el[i] ? esc(el[i]) : '<span style="color:var(--mute)">frei</span>'}</li>`).join("");
+  $("elflist").innerHTML = F[curForm].map((_, i) => `<li>${el[i] ? esc(el[i]) : '<span style="margin:0">frei</span>'}<span>${ROLE_L[roleOf(curForm,i)]}</span></li>`).join("");
 }
 $("forms").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; curForm = b.dataset.f; renderForms(); renderPitch(); });
-$("pitch").addEventListener("click", e => { const b = e.target.closest(".slot"); if (!b || locked) return; curSlot = +b.dataset.i; openPick(); });
-$("mainform").addEventListener("change", e => { st.main = e.target.checked ? curForm : (st.main===curForm ? "" : st.main); change(); });
-$("elfclear").addEventListener("click", () => { delete st.elves[curForm]; renderForms(); renderPitch(); change(); });
-
-function openPick(){ $("q").value = ""; renderPick(); $("pick").showModal(); $("q").focus(); }
-function renderPick(){
-  const q = $("q").value.toLowerCase().trim();
-  const used = new Set(st.elves[curForm] || []);
-  const cur = (st.elves[curForm]||[])[curSlot];
-  let h = cur ? `<button type="button" data-p=""><span>Position leeren</span><span>✕</span></button>` : "";
-  for (const [g,l] of GROUPS){
-    const ps = (squad[g]||[]).filter(p => !q || p.toLowerCase().includes(q));
-    if (!ps.length) continue;
-    h += `<h4>${esc(l)}</h4>` + ps.map(p => `<button type="button" data-p="${esc(p)}" class="${used.has(p)?"used":""}"><span>${esc(p)}</span><span>${p===cur?"gewählt":used.has(p)?"schon in der Elf":""}</span></button>`).join("");
-  }
-  $("plist").innerHTML = h || '<p class="note">Kein Spieler gefunden.</p>';
-}
-$("q").addEventListener("input", renderPick);
-$("pclose").addEventListener("click", () => $("pick").close());
-$("plist").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
-  const p = b.dataset.p;
-  const el = (st.elves[curForm] ||= Array(11).fill(""));
-  const j = el.indexOf(p);
-  if (p && j > -1 && j !== curSlot) el[j] = el[curSlot] || "";
-  el[curSlot] = p;
-  if (!st.main) st.main = curForm;
-  $("pick").close(); renderForms(); renderPitch(); change();
+$("pitch").addEventListener("click", e => {
+  const b = e.target.closest(".slot"); if (!b || locked) return;
+  const i = +b.dataset.i, form = curForm, role = roleOf(form, i), el = st.elves[form] || [];
+  const groups = [{label:ROLE_L[role], items:SQUAD[role].map(v => ({v}))}, ...GROUPS.filter(([g]) => g !== role).map(([g,l]) => ({label:"Andere Position: " + l, items:SQUAD[g].map(v => ({v}))}))];
+  openSheet({title:`${ROLE_L[role]} besetzen`, groups, value:el[i] || "", used:new Set(el.filter(Boolean)), returnFocus:null, onPick:p => {
+    const arr = (st.elves[form] ||= Array(11).fill(""));
+    const j = p ? arr.indexOf(p) : -1;
+    if (j > -1 && j !== i) arr[j] = arr[i] || "";
+    arr[i] = p;
+    if (!arr.some(Boolean)){ delete st.elves[form]; if (st.main === form) st.main = ""; }
+    else if (!st.main) st.main = form;
+    renderForms(); renderPitch(); renderTodo(); change();
+    const nb = $("pitch").querySelector(`.slot[data-i="${i}"]`); if (nb) nb.focus({preventScroll:true});
+  }});
+});
+$("mainform").addEventListener("change", e => {
+  if (e.target.checked && !(st.elves[curForm] || []).some(Boolean)){ e.target.checked = false; toast("Erst Spieler in dieses System stellen"); return; }
+  st.main = e.target.checked ? curForm : (FORMS.find(f => f !== curForm && (st.elves[f]||[]).some(Boolean)) || "");
+  renderPitch(); renderTodo(); change();
+});
+$("elfclear").addEventListener("click", () => {
+  if (!(st.elves[curForm] || []).some(Boolean)) return;
+  delete st.elves[curForm]; if (st.main === curForm) st.main = FORMS.find(f => (st.elves[f]||[]).some(Boolean)) || "";
+  renderForms(); renderPitch(); renderTodo(); change(); toast("Elf geleert");
 });
 
-/* ---------- who / wish ---------- */
-$("nick").value = st.nick; $("pub").checked = !!st.pub; $("wish").value = st.wish;
-$("nick").addEventListener("input", e => { st.nick = e.target.value; change(); });
-$("pub").addEventListener("change", e => { st.pub = e.target.checked; change(); });
-$("wish").addEventListener("input", e => { st.wish = e.target.value; change(); });
+/* ---------- name, privacy, wish ---------- */
+function renderWho(){
+  $("nick").value = st.nick; $("wish").value = st.wish;
+  $("pubN").setAttribute("aria-pressed", String(!st.pub)); $("pubY").setAttribute("aria-pressed", String(!!st.pub));
+  $("pubHint").textContent = st.pub ? "Alle in der Gruppe sehen deine Tipps unter „Tipps der anderen“." : "Deine Stimmen zählen, bleiben aber geheim.";
+}
+$("nick").addEventListener("input", e => { st.nick = e.target.value; if (st.nick.trim()){ $("nickerr").hidden = true; $("nick").classList.remove("bad"); } renderTodo(); change(); });
+$("nick").addEventListener("keydown", e => { if (e.key === "Enter") e.target.blur(); });
+$("pubN").addEventListener("click", () => { if (!st.pub) return; st.pub = false; renderWho(); change(); });
+$("pubY").addEventListener("click", () => { if (st.pub) return; st.pub = true; renderWho(); change(); });
+$("wish").addEventListener("input", e => { st.wish = e.target.value; renderTodo(); change(); });
+
+/* ---------- finish ---------- */
+function renderTodo(){
+  const n = nDone(), elfN = st.main ? (st.elves[st.main] || []).filter(Boolean).length : 0;
+  const items = [
+    {ok:!!st.nick.trim(), t:st.nick.trim() ? `Name: ${st.nick.trim()}` : "Name fehlt noch", go:"nick"},
+    {ok:n === AWARDS.length, t:`Awards: ${n} von ${AWARDS.length} ausgefüllt`, go:"awards"},
+    {ok:elfN > 0, t:elfN ? `Wunschelf: ${st.main}, ${elfN} von 11 Positionen` : "Wunschelf: noch leer (optional)", go:"wunschelf"},
+    {ok:!!st.wish.trim(), t:st.wish.trim() ? "Wunsch für 2027: eingetragen" : "Wunsch für 2027: noch leer (optional)", go:"wunsch"}
+  ];
+  $("todo").innerHTML = items.map(x => `<li class="${x.ok?"ok":""}"><span class="ic" aria-hidden="true">${x.ok?"✓":""}</span><button type="button" data-go="${x.go}"><span>${esc(x.t)}</span>${CHEV}</button></li>`).join("");
+}
+$("todo").addEventListener("click", e => {
+  const b = e.target.closest("[data-go]"); if (!b) return;
+  const go = b.dataset.go;
+  if (go === "awards"){ const miss = AWARDS.find(a => !(st.awards[a.k]?.c || "").trim()); (miss ? $("card-"+miss.k) : $("awards")).scrollIntoView({behavior:"smooth", block:"start"}); }
+  else if (go === "nick"){ $("nick").scrollIntoView({behavior:"smooth", block:"center"}); setTimeout(() => $("nick").focus({preventScroll:true}), 400); }
+  else $(go).scrollIntoView({behavior:"smooth", block:"start"});
+});
+$("submit").addEventListener("click", async () => {
+  if (!st.nick.trim()){
+    $("nickerr").hidden = false; $("nick").classList.add("bad");
+    $("nick").scrollIntoView({behavior:"smooth", block:"center"}); setTimeout(() => $("nick").focus({preventScroll:true}), 400);
+    return;
+  }
+  dirty = true; clearTimeout(timer);
+  $("submit").disabled = true; $("submit").textContent = "Wird gespeichert …";
+  const ok = await save(true);
+  $("submit").disabled = locked; $("submit").textContent = "Stimmzettel abgeben";
+  $("thanks").hidden = false; $("thanks").classList.toggle("bad", !ok);
+  if (ok){
+    $("thx").textContent = `Danke, ${st.nick.trim()}!`;
+    $("thxtext").textContent = `Deine Stimmen sind drin (${nDone()} von ${AWARDS.length} Awards). Ändern kannst du bis 24.12., 12:00 Uhr – einfach den Link am selben Handy wieder öffnen.`;
+  } else if (locked){
+    $("thx").textContent = "Voting geschlossen";
+    $("thxtext").textContent = "Leider zu spät – seit 24.12., 12:00 Uhr nehmen wir keine Stimmen mehr an.";
+  } else {
+    $("thx").textContent = "Fast geschafft";
+    $("thxtext").textContent = "Gerade gibt's keine Verbindung. Deine Stimmen sind am Handy gemerkt und werden automatisch geschickt, sobald du wieder online bist. Öffne die Seite dafür später einfach nochmal.";
+  }
+  $("thanks").scrollIntoView({behavior:"smooth", block:"nearest"});
+});
 
 /* ---------- saving ---------- */
+function persistLocal(){ try { localStorage.setItem("blacky26", JSON.stringify(st)); localStorage.setItem("blacky26dirty", dirty ? "1" : ""); } catch(e) {} }
 function change(){
   if (locked) return;
-  dirty = true;
-  try { localStorage.setItem("blacky26", JSON.stringify(st)); } catch(e) {}
-  $("st").textContent = online ? "Ungespeicherte Änderungen …" : "Auf diesem Gerät gemerkt";
-  clearTimeout(timer); timer = setTimeout(save, 1500);
+  dirty = true; persistLocal();
+  $("thanks").hidden = true;
+  if (!st.nick.trim()) status("warn", "Trag oben deinen Namen ein, dann wird automatisch gespeichert");
+  else status("", "Wird gleich gespeichert …");
+  clearTimeout(timer); timer = setTimeout(save, 1200);
 }
-async function save(){
-  if (!configured || locked || !dirty) return;
-  if (!st.nick.trim()){ $("st").textContent = "Bitte oben deinen Namen eintragen, dann wird gespeichert"; return; }
-  if (saving){ clearTimeout(timer); timer = setTimeout(save, 800); return; }
-  saving = true; dirty = false;
-  $("st").textContent = "Speichere …";
+let inflight = null;
+async function save(loud){
+  if (locked) return false;
+  if (inflight){ await inflight; if (!dirty) return true; }
+  if (!dirty) return true;
+  if (!st.nick.trim()){ status("warn", "Trag oben deinen Namen ein, dann wird automatisch gespeichert"); return false; }
+  dirty = false;
+  const snap = JSON.stringify(st);
+  inflight = api("blacky_save_ballot", {p_token:tok, p_nick:st.nick.trim().slice(0,40), p_pub:!!st.pub, p_data:{awards:st.awards, elves:st.elves, main:st.main, wish:st.wish.slice(0,1500)}});
   try {
-    await api("blacky_save_ballot", {p_token: tok, p_nick: st.nick.trim().slice(0,40), p_pub: !!st.pub, p_data: {awards: st.awards, elves: st.elves, main: st.main, wish: st.wish.slice(0,1500)}});
-    online = true; $("offline").hidden = true;
-    $("st").textContent = `Gespeichert um ${new Date().toLocaleTimeString("de-AT",{hour:"2-digit",minute:"2-digit"})}`;
+    await inflight; inflight = null;
+    retry = 0;
+    if (JSON.stringify(st) !== snap) dirty = true;
+    persistLocal();
+    status("ok", `Gespeichert um ${new Date().toLocaleTimeString("de-AT", {hour:"2-digit", minute:"2-digit"})}`);
+    if (wasOffline){ toast("Wieder online – gespeichert ✓"); wasOffline = false; }
+    else if (!savedOnce && !loud) toast("Gespeichert ✓ – ab jetzt automatisch");
+    savedOnce = true;
     loadPub();
+    if (dirty){ clearTimeout(timer); timer = setTimeout(save, 600); }
+    return true;
   } catch(e){
-    dirty = true;
-    if (/geschlossen/i.test(e.message)){ lockAll(); $("st").textContent = "Voting geschlossen"; }
-    else { $("st").textContent = "Speichern fehlgeschlagen – neuer Versuch gleich"; $("offline").hidden = false; clearTimeout(timer); timer = setTimeout(save, 15000); }
+    inflight = null; dirty = true; persistLocal();
+    if (/geschlossen/i.test(e.message)){ lockAll(); return false; }
+    retry++;
+    if (!wasOffline){ wasOffline = true; toast("Keine Verbindung – wird automatisch nachgeholt"); }
+    const wait = Math.min(60, 5 * retry);
+    status("bad", `Keine Verbindung – deine Eingaben sind am Handy gemerkt. Neuer Versuch in ${wait} s`);
+    clearTimeout(timer); timer = setTimeout(save, wait * 1000);
+    return false;
   }
-  saving = false;
 }
-$("savenow").addEventListener("click", () => { dirty = true; clearTimeout(timer); save(); });
-$("copy").addEventListener("click", showCode);
-function showCode(){
-  const json = JSON.stringify({nick:st.nick,pub:st.pub,awards:st.awards,elves:st.elves,main:st.main,wish:st.wish});
-  let code = "";
-  try { code = "BLACKY26:" + btoa(unescape(encodeURIComponent(json))); } catch(e){ code = json; }
-  const lines = AWARDS.map(a => `${a.t}: ${st.awards[a.k]?.c || "–"}`).join("\n");
-  $("codeout").value = `Blacky Awards 2026 – Stimmzettel von ${st.nick || "?"}\n\n${lines}\n\n${code}`;
-  $("copydlg").showModal();
-}
-async function copyText(t, btn, label){
-  try { await navigator.clipboard.writeText(t); btn.textContent = "Kopiert!"; } catch(e){ btn.textContent = "Kopieren nicht möglich"; }
-  setTimeout(() => btn.textContent = label, 2500);
-}
-$("docopy").addEventListener("click", () => copyText($("codeout").value, $("docopy"), "Kopieren"));
-$("cclose").addEventListener("click", () => $("copydlg").close());
+window.addEventListener("online", () => { if (dirty){ clearTimeout(timer); save(); } });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && dirty && st.nick.trim()){ clearTimeout(timer); save(); } });
 
 /* ---------- recovery code ---------- */
 $("mytok").textContent = tok;
-$("tokcopy").addEventListener("click", () => copyText(tok, $("tokcopy"), "Code kopieren"));
+$("tokcopy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(tok); $("tokcopy").textContent = "Kopiert ✓"; } catch(e){ $("tokcopy").textContent = "Bitte Code markieren"; }
+  setTimeout(() => $("tokcopy").textContent = "Code kopieren", 2500);
+});
 $("tokuse").addEventListener("click", async () => {
-  const t = $("tokin").value.trim().toLowerCase();
-  if (!/^[0-9a-f]{32}$/.test(t)){ $("tokst").textContent = "Das sieht nicht nach einem gültigen Code aus (32 Zeichen)."; return; }
+  const t = $("tokin").value.trim().toLowerCase().replace(/\s/g, "");
+  if (!/^[0-9a-f]{32}$/.test(t)){ $("tokst").textContent = "Das ist kein gültiger Code. Er hat 32 Zeichen (Ziffern und a–f)."; return; }
+  if (t === tok){ $("tokst").textContent = "Das ist schon der Code dieses Geräts."; return; }
+  $("tokst").textContent = "Suche …";
   try {
-    const b = await api("blacky_get_my_ballot", {p_token: t});
-    if (!b){ $("tokst").textContent = "Zu diesem Code gibt's keinen Stimmzettel."; return; }
+    const b = await api("blacky_get_my_ballot", {p_token:t});
+    if (!b){ $("tokst").textContent = "Zu diesem Code gibt es keinen Stimmzettel."; return; }
+    clearTimeout(timer);
     tok = t; try { localStorage.setItem("blacky26tok", tok); } catch(e) {}
-    $("mytok").textContent = tok; applyBallot(b); dirty = false;
+    $("mytok").textContent = tok; $("tokin").value = "";
+    dirty = false; applyBallot(b); persistLocal();
     $("tokst").textContent = "Übernommen – du bearbeitest jetzt diesen Stimmzettel.";
-  } catch(e){ $("tokst").textContent = "Gerade keine Verbindung, bitte später nochmal."; }
+  } catch(e){ $("tokst").textContent = "Gerade keine Verbindung, bitte später nochmal probieren."; }
 });
 function applyBallot(b){
   const d = b.data || {};
-  st = {nick:b.nick||"", pub:!!b.pub, awards:d.awards||{}, elves:d.elves||{}, main:d.main||"", wish:d.wish||""};
-  try { localStorage.setItem("blacky26", JSON.stringify(st)); } catch(e) {}
-  $("nick").value = st.nick; $("pub").checked = st.pub; $("wish").value = st.wish;
+  st = {nick:b.nick || "", pub:!!b.pub, awards:d.awards || {}, elves:d.elves || {}, main:d.main || "", wish:d.wish || ""};
   if (st.main && F[st.main]) curForm = st.main;
-  renderAwards(); renderForms(); renderPitch();
-  $("st").textContent = "Dein Stimmzettel ist gespeichert";
+  persistLocal();
+  renderWho(); renderAwards(); renderForms(); renderPitch();
+  status("ok", "Dein Stimmzettel ist gespeichert");
 }
 
 /* ---------- public ---------- */
 function renderPubs(docs){
-  pubNames = [...new Set(docs.map(d => (d.nick||"").trim()).filter(Boolean))];
-  renderBlackyList();
-  $("pubnote").textContent = docs.length ? `${docs.length} ${docs.length===1?"Mitglied hat":"Mitglieder haben"} die Nominierungen öffentlich gemacht.` : "Noch hat niemand seine Nominierungen öffentlich gemacht.";
-  $("pubs").innerHTML = docs.map(x => Object.assign({nick:x.nick}, x.data || {})).sort((a,b)=>(a.nick||"").localeCompare(b.nick||"")).map(d => {
+  pubNames = [...new Set(docs.map(d => (d.nick || "").trim()).filter(Boolean))].sort((a,b) => a.localeCompare(b, "de"));
+  $("pubnote").textContent = docs.length ? `${docs.length} ${docs.length === 1 ? "Blacky hat" : "Blackys haben"} die Tipps öffentlich gemacht.` : "Noch hat niemand seine Tipps öffentlich gemacht.";
+  $("pubs").innerHTML = docs.map(x => Object.assign({nick:x.nick}, x.data || {})).sort((a,b) => (a.nick||"").localeCompare(b.nick||"", "de")).map(d => {
     const aw = d.awards || {};
-    const rows = AWARDS.filter(a => aw[a.k]?.c).map(a => `<dt>${esc(a.t.replace(" des Jahres",""))}</dt><dd>${esc(aw[a.k].c)}</dd>`).join("");
+    const rows = AWARDS.filter(a => (aw[a.k]?.c || "").trim()).map(a => `<dt>${esc(a.t.replace(" des Jahres",""))}</dt><dd>${esc(aw[a.k].c)}</dd>`).join("");
     const el = d.main && Array.isArray(d.elves?.[d.main]) ? d.elves[d.main].filter(Boolean) : [];
     return `<article class="pub"><h3>${esc(d.nick || "Anonymer Blacky")}</h3><dl>${rows || "<dt>–</dt><dd>noch leer</dd>"}</dl>
-      ${el.length ? `<p class="note"><b>Elf (${esc(d.main)}):</b> ${el.map(esc).join(", ")}</p>` : ""}
+      ${el.length ? `<p class="hint"><b>Elf (${esc(d.main)}):</b> ${el.map(esc).join(", ")}</p>` : ""}
       ${d.wish ? `<p class="w">„${esc(d.wish)}“</p>` : ""}</article>`;
   }).join("");
 }
@@ -589,22 +806,18 @@ function renderResults(r){
   $("ergebnisse").hidden = false; $("navres").hidden = false;
   $("resnote").textContent = r.note || `${r.voters || 0} Stimmzettel ausgewertet.`;
   $("resgrid").innerHTML = AWARDS.filter(a => r.awards[a.k]).map(a => {
-    const x = r.awards[a.k], top = (x.top||[]).slice(0,5), max = Math.max(1, ...top.map(t=>+t[1]||0));
+    const x = r.awards[a.k], top = (Array.isArray(x.top) ? x.top : []).slice(0,5), max = Math.max(1, ...top.map(t => +t[1] || 0));
     return `<article class="rc"><div class="cat">${esc(a.t)}</div><div class="win">${esc(x.winner)}</div>
       ${top.map(([n,v]) => `<div class="bar"><div><div class="lab">${esc(n)}</div><i style="width:${(+v||0)/max*100}%"></i></div><b>${esc(v)}</b></div>`).join("")}
-      ${x.quote ? `<p class="note" style="color:#bdbdbd">„${esc(x.quote)}“</p>` : ""}</article>`;
+      ${x.quote ? `<p class="hint" style="color:#bdbdbd">„${esc(x.quote)}“</p>` : ""}</article>`;
   }).join("");
-  if (r.elf && F[r.elf.form] && Array.isArray(r.elf.players)){
-    $("reselfwrap").innerHTML = `<h3 style="font-size:28px;margin:40px 0 8px">Die Elf der Gruppe (${esc(r.elf.form)})</h3><p class="lead">${esc(r.elf.note||"")}</p><ol style="columns:2;max-width:640px">${r.elf.players.map(p=>`<li>${esc(p)}</li>`).join("")}</ol>`;
-  }
-  if (Array.isArray(r.wishes) && r.wishes.length){
-    $("reswish").innerHTML = `<h3 style="font-size:28px;margin:40px 0 8px">Wünsche für 2027</h3>` + r.wishes.map(w=>`<p style="max-width:70ch">„${esc(w)}“</p>`).join("");
-  }
+  $("reselfwrap").innerHTML = r.elf && Array.isArray(r.elf.players) ? `<h3 style="font-size:26px;margin:36px 0 8px">Die Elf der Gruppe (${esc(r.elf.form)})</h3><p class="lead">${esc(r.elf.note || "")}</p><ol style="max-width:640px">${r.elf.players.map(p => `<li>${esc(p)}</li>`).join("")}</ol>` : "";
+  $("reswish").innerHTML = Array.isArray(r.wishes) && r.wishes.length ? `<h3 style="font-size:26px;margin:36px 0 8px">Wünsche für 2027</h3>` + r.wishes.map(w => `<p style="max-width:68ch">„${esc(w)}“</p>`).join("") : "";
 }
 
 /* ---------- admin ---------- */
 let adKey = "", adRows = [];
-function showAdmin(){ const on = location.hash === "#admin"; $("admin").hidden = !on; if (on){ try { adKey = sessionStorage.getItem("blacky26ad") || ""; } catch(e){} if (adKey) adLoad(); } }
+function showAdmin(){ const on = location.hash === "#admin"; $("admin").hidden = !on; if (on){ try { adKey = sessionStorage.getItem("blacky26ad") || ""; } catch(e){} if (adKey) adLoad(); $("admin").scrollIntoView(); } }
 window.addEventListener("hashchange", showAdmin);
 $("adgo").addEventListener("click", () => { adKey = $("adkey").value; adLoad(); });
 $("adkey").addEventListener("keydown", e => { if (e.key === "Enter"){ adKey = $("adkey").value; adLoad(); } });
@@ -612,13 +825,13 @@ $("adrefresh").addEventListener("click", adLoad);
 async function adLoad(){
   $("adst").textContent = "Lade …";
   try {
-    adRows = await api("blacky_admin_ballots", {p_key: adKey}) || [];
+    adRows = await api("blacky_admin_ballots", {p_key:adKey}) || [];
     try { sessionStorage.setItem("blacky26ad", adKey); } catch(e){}
     $("adlogin").hidden = true; $("adbody").hidden = false; $("adst").textContent = "";
     $("adcount").textContent = `${adRows.length} Stimmzettel`;
-    $("adtab").innerHTML = "<tr><th>Name</th><th>Öffentl.</th><th>Awards</th><th>Elf</th><th>Zuletzt</th><th></th></tr>" + adRows.map(r => {
-      const d = r.data || {}, n = AWARDS.filter(a => d.awards?.[a.k]?.c).length;
-      return `<tr><td>${esc(r.nick)}</td><td>${r.pub?"ja":"nein"}</td><td>${n}/13</td><td>${esc(d.main||"–")}</td><td>${esc(new Date(r.updated_at).toLocaleString("de-AT",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}))}</td><td><button class="btn ghost" type="button" data-del="${esc(r.id)}" style="min-height:36px;padding:6px 10px">Löschen</button></td></tr>`;
+    $("adlist").innerHTML = adRows.map(r => {
+      const d = r.data || {}, n = AWARDS.filter(a => (d.awards?.[a.k]?.c || "").trim()).length;
+      return `<div class="adrow"><div class="t"><b>${esc(r.nick)}</b><small>${n}/13 Awards · Elf: ${esc(d.main || "–")} · ${r.pub ? "öffentlich" : "privat"} · ${esc(new Date(r.updated_at).toLocaleString("de-AT", {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"}))}</small></div><button class="btn ghost" type="button" data-del="${esc(r.id)}">Löschen</button></div>`;
     }).join("");
     const res = await api("blacky_get_results");
     if (res && !$("adres").value) $("adres").value = JSON.stringify(res, null, 2);
@@ -628,12 +841,15 @@ async function adLoad(){
     try { sessionStorage.removeItem("blacky26ad"); } catch(x){}
   }
 }
-$("adtab").addEventListener("click", async e => {
+$("adlist").addEventListener("click", async e => {
   const b = e.target.closest("[data-del]"); if (!b) return;
   if (b.dataset.armed !== "1"){ b.dataset.armed = "1"; b.textContent = "Wirklich löschen?"; setTimeout(() => { b.dataset.armed = ""; b.textContent = "Löschen"; }, 4000); return; }
-  try { await api("blacky_admin_delete_ballot", {p_key: adKey, p_id: b.dataset.del}); adLoad(); } catch(x){ $("adst").textContent = "Löschen fehlgeschlagen: " + x.message; }
+  try { await api("blacky_admin_delete_ballot", {p_key:adKey, p_id:b.dataset.del}); adLoad(); } catch(x){ $("adst").textContent = "Löschen fehlgeschlagen: " + x.message; }
 });
-$("adcopy").addEventListener("click", () => copyText(JSON.stringify(adRows), $("adcopy"), "Alle Stimmzettel kopieren (JSON)"));
+$("adcopy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(JSON.stringify(adRows)); $("adcopy").textContent = "Kopiert ✓"; } catch(e){ $("adcopy").textContent = "Kopieren nicht möglich – Datei laden"; }
+  setTimeout(() => $("adcopy").textContent = "Alle Stimmzettel kopieren", 2500);
+});
 $("addl").addEventListener("click", () => {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([JSON.stringify(adRows, null, 2)], {type:"application/json"}));
@@ -641,34 +857,33 @@ $("addl").addEventListener("click", () => {
 });
 $("adpub").addEventListener("click", async () => {
   let v; try { v = JSON.parse($("adres").value); } catch(e){ $("adst").textContent = "Das ist kein gültiges JSON."; return; }
-  try { await api("blacky_admin_set_results", {p_key: adKey, p_results: v}); $("adst").textContent = "Ergebnisse veröffentlicht."; loadResults(); } catch(e){ $("adst").textContent = "Fehler: " + e.message; }
+  try { await api("blacky_admin_set_results", {p_key:adKey, p_results:v}); $("adst").textContent = "Ergebnisse veröffentlicht."; loadResults(); } catch(e){ $("adst").textContent = "Fehler: " + e.message; }
 });
 $("adhide").addEventListener("click", async () => {
-  try { await api("blacky_admin_set_results", {p_key: adKey, p_results: null}); $("adst").textContent = "Ergebnisse ausgeblendet."; loadResults(); } catch(e){ $("adst").textContent = "Fehler: " + e.message; }
+  try { await api("blacky_admin_set_results", {p_key:adKey, p_results:null}); $("adst").textContent = "Ergebnisse ausgeblendet."; loadResults(); } catch(e){ $("adst").textContent = "Fehler: " + e.message; }
 });
 
 /* ---------- init ---------- */
 async function loadPub(){ try { renderPubs(await api("blacky_get_public") || []); } catch(e){} }
 async function loadResults(){ try { renderResults(await api("blacky_get_results")); } catch(e){} }
-renderAwards(); renderForms(); renderPitch(); progress();
+renderWho(); renderAwards(); renderForms(); renderPitch();
 tick(); setInterval(tick, 1000);
-if (closed()) lockAll();
 showAdmin();
-if (!configured){
-  $("offline").hidden = false; $("offt").textContent = "Die Seite ist noch nicht mit der Datenbank verbunden.";
-  $("st").textContent = "Noch nicht verbunden";
-} else {
-  (async () => {
-    try {
-      const b = await api("blacky_get_my_ballot", {p_token: tok});
-      online = true;
-      if (b && !dirty) applyBallot(b);
-      else if (!b && (Object.keys(st.awards).length || st.nick)){ dirty = true; save(); }
-    } catch(e){ $("offline").hidden = false; $("st").textContent = "Keine Verbindung – Eingaben werden auf dem Gerät gemerkt"; }
-    loadPub(); loadResults();
-    setInterval(() => { if (!document.hidden){ loadPub(); loadResults(); } }, 60000);
-  })();
-}
+let localDirty = false; try { localDirty = localStorage.getItem("blacky26dirty") === "1"; } catch(e) {}
+(async () => {
+  if (locked){ loadPub(); loadResults(); return; }
+  try {
+    const b = await api("blacky_get_my_ballot", {p_token:tok});
+    if (dirty){ /* Nutzer tippt schon – seine Eingabe gewinnt */ }
+    else if (localDirty && st.nick.trim()){ dirty = true; save(); }
+    else if (b) applyBallot(b);
+    else if (st.nick.trim()){ dirty = true; save(); }
+  } catch(e){
+    if (localDirty){ dirty = true; status("bad", "Keine Verbindung – deine Eingaben sind am Handy gemerkt"); clearTimeout(timer); timer = setTimeout(save, 5000); }
+  }
+  loadPub(); loadResults();
+  setInterval(() => { if (!document.hidden){ loadPub(); loadResults(); } }, 60000);
+})();
 }
 </script>
 </body>

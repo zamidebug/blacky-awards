@@ -14,3 +14,8 @@ Seite mit `#admin` am Ende öffnen, Admin-Passwort eingeben: Stimmzettel ansehen
 ## Datenschutz
 Kein Login. Jedes Gerät bekommt einen zufälligen Code (localStorage), in der DB liegt nur dessen SHA-256-Hash.
 Private Stimmzettel sind nur über die Admin-Funktion lesbar; Tabellen sind für `anon` komplett gesperrt.
+
+## Tests
+`node tests/mobile.test.js` – 85 Prüfungen auf iPhone-13-Emulation (Playwright/Chromium) gegen eine simulierte Supabase-API:
+Layout 320–430 px, Auswahlfenster, Suche, eigene Eingaben, Autosave, Offline/Wiederholung, Wunschelf, Gerätewechsel per Code,
+Admin, Ergebnisse, Deadline-Sperre, Script-Einschleusung, Tippflächen ≥ 44 px.
