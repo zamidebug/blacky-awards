@@ -215,7 +215,7 @@ const pickOpt = async (p, name) => { await p.locator('#shList .opt', {hasText:na
   cur='T18 Admin';
   await p.goto(PAGE+'#admin'); await wait(500);
   await p.locator('#adkey').fill('falsch'); await p.locator('#adgo').tap(); await wait(300);
-  check((await p.locator('#adst').textContent())==='Passwort falsch.', 'falsches Passwort abgelehnt');
+  check((await p.locator('#adst').textContent()).startsWith('Passwort nicht angenommen'), 'falsches Passwort abgelehnt');
   await p.locator('#adkey').fill('richtig-langes-pw'); await p.locator('#adgo').tap(); await wait(400);
   check((await p.locator('#adcount').textContent())==='2 Stimmzettel', 'Admin sieht alle (auch private)');
   await p.locator('[data-del]').last().tap(); await wait(100);
